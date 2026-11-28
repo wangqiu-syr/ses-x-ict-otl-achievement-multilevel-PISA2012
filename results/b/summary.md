@@ -1,6 +1,6 @@
 # Report 3: results (Phase B)
 
-Built by `R/b_06_report3.R` on 2026-11-28 from the committed result files. The analysis plan (Report 2, `docs/prereg_osf.md`; spec `docs/spec_phase_b.md`) was frozen at commit `b78a414` before any model was fitted. **Phase B is not preregistered.** Changes since the freeze: 8 deviations, `results/b/deviations.md`.
+Built by `R/b_06_report3.R` on 2026-11-28 from the committed result files. The analysis plan (Report 2, `docs/prereg_osf.md`; spec `docs/spec_phase_b.md`) was frozen at commit `b78a414` before any model was fitted. **Phase B is not preregistered.** Changes since the freeze: 9 deviations, `results/b/deviations.md`.
 
 ## How to read this report
 
@@ -9,7 +9,7 @@ Built by `R/b_06_report3.R` on 2026-11-28 from the committed result files. The a
 - **Weights:** primary weighted at both levels (conditional student weight, school weight; scaled). S8 school weights only, S9 unweighted. No replicate weights (robust SEs; a limitation).
 - **Moderation terms:** γ11 = ICT × within-school SES (cross-level, level 2 × level 1; the hypothesis); γ12 = school-mean SES × within-school SES (control); γ04 = ICT × school-mean SES (between-school, level 2 × level 2; the bridge to Phase A).
 - **Statistical significance:** H1 needs z > 1.96 (one-sided p < .025); H2 one-sided .05, only if H1 holds; H3 two-sided with BH (q = .05). Five plausible values pooled by Rubin's rules, Barnard–Rubin df.
-- **Practical significance:** the minimum detectable γ11 (80% power, H1's rule) is 0.048 SD (0.044–0.053 across design variants), about 4.3 points for digital reading. A null whose CI excludes the MDE argues against a moderation of that size.
+- **Practical significance:** the minimum detectable γ11 (80% power, H1's rule) is 0.048 SD (0.044–0.053 across design variants), about 4.3 points for digital reading. The plan reports the MDE so that a null can be read; reading a null whose 95% CI excludes the MDE as evidence against a moderation of that size was added after the results (post hoc; deviation 9).
 
 ## Part A. Confirmatory
 
@@ -112,5 +112,6 @@ Counted against the plan frozen at commit `b78a414`. The full log, with dates an
 | 6 | 2026-11-22, final 2026-11-23 | Mplus–WeMix tolerances missed for some variance components (τ11, τ00); reported, Mplus primary | No |
 | 7 | 2026-11-23 | Exploratory section on γ04: weighted–unweighted contrast and design-variable check | Yes (exploratory) |
 | 8 | 2026-11-24 | Post hoc equivalence test of γ11 and a 10% SE-inflation check, added after internal review (reported in Report 4) | Yes (post hoc) |
+| 9 | 2026-11-28 | Found by a consistency check of the reports against the frozen plan: convergence retries (τ01 = 0 in 2 non-H1 runs) not logged at the time; a null read against the MDE (relabelled post hoc); no ICT → OTL_b path in S3; pseudo-R², CIs for τ11 and a 90% CI for Δ not computed; pooling checked by a unit test only; versions partly recorded, no `renv.lock`; per-script result files | Part (b), the reading of a null (post hoc) |
 
 Every pooled quantity: `results/b/b03_pooled.csv`, `results/b/b04_pooled.csv`.

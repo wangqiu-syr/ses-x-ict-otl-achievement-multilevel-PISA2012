@@ -121,7 +121,7 @@ digraph phase_b {
         <TR><TD ALIGN="LEFT">S7 students who sat the computer-based test</TD><TD ALIGN="LEFT">S8 school weights only · S9 unweighted</TD></TR>
         <TR><TD ALIGN="LEFT">S10 digital reading net of print reading</TD><TD ALIGN="LEFT">S11 controls also moderate the slope · S12 extra controls</TD></TR>
       </TABLE>>];
-    outs [label=<<B>Machine outputs</B><BR/>results/b/b03_pooled.csv · b04_pooled.csv<BR/>b05_crosscheck.csv · deviations.md (7)>];
+    outs [label=<<B>Machine outputs</B><BR/>results/b/b03_pooled.csv · b04_pooled.csv<BR/>b05_crosscheck.csv · deviations.md (9)>];
     r3   [shape=note, fillcolor="#ffffff", color="#2a78d6",
           label=<<B>Report 3: results</B><BR/>confirmatory H1, H2 first; then H3, S1–S12, S3, γ<SUB>04</SUB><BR/>cross-check and deviations as appendices<BR/><FONT COLOR="#52514e">results/b/summary.md</FONT>>];
     r4   [shape=note, fillcolor="#ffffff", color="#2a78d6",
