@@ -45,6 +45,10 @@ b06_labels <- c(s2 = "S2 complete cases", s4 = "S4 other OTL measure", s5 = "S5 
                 s10 = "S10 net of print reading", s11 = "S11 controls also moderate the slope", s12 = "S12 extra controls",
                 s3 = "S3 latent ICT factor (option C)", s3r = "S3-ref observed ICT (B2 + paths)")
 
+# S4 variants: S4a OTL_PT, S4b EXPUREM, S4c EXAPPLM (group suffixes optl, exp, exa), as in Report 4
+b06_s4_label <- function(g) { v <- sub(".*_res_", "", g)
+  unname(c(optl = "S4a OTL = OTL_PT", exp = "S4b OTL = EXPUREM", exa = "S4c OTL = EXAPPLM")[v]) }
+
 # S3 (latent ICT factor, option C) vs S3-ref (observed ICT, same paths): the measurement-error correction
 b06_s3_text <- function(p4) {
   g <- function(grp, q) { r <- p4[p4$group == grp & p4$quantity == q, ]; if (nrow(r)) r[1, ] else NULL }
@@ -100,7 +104,7 @@ b06_main <- function(dir = B06$dir, fig = B06$fig) {
   # sensitivity (H1 cell)
   sens <- p4[p4$quantity == "gamma11_ICTxSES" & grepl("cre_res", p4$group) & p4$set %in% names(b06_labels), ]
   s1 <- p4[p4$group == "s1_cre_res" & p4$quantity == "gamma11_ICTxSES", ]
-  lab <- function(g, s) { l <- b06_labels[[s]]; if (s == "s4") paste0(l, " (", sub(".*_res_", "", g), ")") else l }
+  lab <- function(g, s) if (s == "s4") b06_s4_label(g) else b06_labels[[s]]
   sens_rows <- rbind(data.frame(analysis = "B2 (primary)", est = h1$est, se = h1$se, df = h1$df),
                      data.frame(analysis = "S1 ESCS instead of SES", est = s1$est, se = s1$se, df = s1$df),
                      do.call(rbind, lapply(seq_len(nrow(sens)), function(i) data.frame(analysis = lab(sens$group[i], sens$set[i]),
@@ -125,10 +129,10 @@ b06_main <- function(dir = B06$dir, fig = B06$fig) {
   b06_forest(file.path(fig, "fig2_sensitivity.png"), sens_rows$analysis, sens_rows$est, cis[, 1], cis[, 2],
              band = c(-1, 1) * mde_pts, xlab = "γ11, digital reading × ICT resources (PISA points), 95% CI", mark = 1,
              main = "Sensitivity of γ11 (H1 cell); shaded: ±MDE")
-  g4lab <- c("B2 weighted (primary)", paste(b06_labels[g4w$set], ifelse(g4w$set == "s4", paste0("(", sub(".*_res_", "", g4w$group), ")"), "")), "S9 unweighted")
+  g4lab <- c("B2 weighted (primary)", ifelse(g4w$set == "s4", b06_s4_label(g4w$group), b06_labels[g4w$set]), "S9 unweighted (Mplus)")
   g4e <- c(g4$est[g4$outcome == "CRE" & g4$ict == "res"], g4w$est, g4u$est); g4se <- c(g4$se[g4$outcome == "CRE" & g4$ict == "res"], g4w$se, g4u$se)
   g4df <- c(g4$df[g4$outcome == "CRE" & g4$ict == "res"], g4w$df, g4u$df)
-  if (!is.null(g4d)) { m <- g4d[g4d$term == "SBXI", ]; g4lab <- c(g4lab, paste0(m$model, " unweighted, lme4", c("", " + urbanicity, size", " + school weight × terms", " + weight × all terms")[seq_len(nrow(m))]))
+  if (!is.null(g4d)) { m <- g4d[g4d$term == "SBXI", ]; g4lab <- c(g4lab, paste0(m$model, " lme4, unweighted, compl. cases", c("", " + urbanicity, size", " + weight × terms", " + weight × all")[seq_len(nrow(m))]))
     g4e <- c(g4e, m$est); g4se <- c(g4se, m$se); g4df <- c(g4df, rep(Inf, nrow(m))) }
   gci <- t(mapply(b06_ci, g4e, g4se, g4df, MoreArgs = list(level = .95)))
   b06_forest(file.path(fig, "fig3_gamma04.png"), g4lab, g4e, gci[, 1], gci[, 2], xlab = "γ04, school-mean SES × ICT resources (PISA points), 95% CI",
@@ -138,7 +142,7 @@ b06_main <- function(dir = B06$dir, fig = B06$fig) {
   f <- b06_f; nt <- function(x) format(x, big.mark = ",")
   res <- smp[smp$file == "b_res_fiml", ]; cc <- smp[smp$file == "b_res_cc", ]
   L <- c("# Report 3: results (Phase B)", "",
-    sprintf("Built by `R/b_06_report3.R` on %s from the committed result files. The analysis plan (Report 2, `docs/prereg_osf.md`; spec `docs/spec_phase_b.md`) was frozen at commit `%s` before any model was fitted. **Phase B is not preregistered.** Changes since the freeze: %d deviations, `results/b/deviations.md`.", Sys.Date(), B03$frozen, length(grep("^\\| [0-9]+ \\|", readLines(file.path(dir, "deviations.md"), warn = FALSE)))), "",
+    sprintf("Built by `R/b_06_report3.R` on %s from the committed result files. The analysis plan (Report 2, `docs/prereg_osf.md`; spec `docs/spec_phase_b.md`) was frozen at commit `%s` before any model was fitted. **Phase B is not preregistered.** Changes since the freeze: %d logged entries (row 0, the decision not to register, and the deviations), `results/b/deviations.md`.", Sys.Date(), B03$frozen, length(grep("^\\| [0-9]+ \\|", readLines(file.path(dir, "deviations.md"), warn = FALSE)))), "",
     if (!s3_done) c(sprintf("**Status:** S3 and S3-ref (sensitivity, exploratory) have not run yet; their cells read `%s`. Nothing confirmatory depends on them.", B06$pending), "") else character(0),
     if (!sdo$exact) c(paste0("*Standardized values (std) use the model-implied total SD of B0, √(τ00 + σ²), as the outcome SD (digital reading: ", b06_f(sd[["CRE"]], 1), " points). The planned divisor is the weighted US SD of the PVs; the next `R/b_03` run writes it (`b03_outcome_sd.csv`) and this report then uses it. Verdicts do not depend on it.*"), "") else character(0),
     "## How to read this report", "",

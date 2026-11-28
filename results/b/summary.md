@@ -1,6 +1,6 @@
 # Report 3: results (Phase B)
 
-Built by `R/b_06_report3.R` on 2026-11-28 from the committed result files. The analysis plan (Report 2, `docs/prereg_osf.md`; spec `docs/spec_phase_b.md`) was frozen at commit `b78a414` before any model was fitted. **Phase B is not preregistered.** Changes since the freeze: 9 deviations, `results/b/deviations.md`.
+Built by `R/b_06_report3.R` on 2026-11-28 from the committed result files. The analysis plan (Report 2, `docs/prereg_osf.md`; spec `docs/spec_phase_b.md`) was frozen at commit `b78a414` before any model was fitted. **Phase B is not preregistered.** Changes since the freeze: 10 logged entries (row 0, the decision not to register, and the deviations), `results/b/deviations.md`.
 
 ## How to read this report
 
@@ -59,9 +59,9 @@ Sign pattern (counts at two decimals, not tested; spec section 7): resources 6 o
 | S2 complete cases | -2.55 | 1.97 | 79 | 0.201 |
 | S3 latent ICT factor (option C) | -0.94 | 1.57 | 116 | 0.550 |
 | S3-ref observed ICT (B2 + paths) | -0.50 | 1.44 | 105 | 0.729 |
-| S4 other OTL measure (optl) | -1.38 | 1.49 | 110 | 0.358 |
-| S4 other OTL measure (exp) | -1.08 | 1.50 | 100 | 0.475 |
-| S4 other OTL measure (exa) | -1.36 | 1.48 | 104 | 0.362 |
+| S4a OTL = OTL_PT | -1.38 | 1.49 | 110 | 0.358 |
+| S4b OTL = EXPUREM | -1.08 | 1.50 | 100 | 0.475 |
+| S4c OTL = EXAPPLM | -1.36 | 1.48 | 104 | 0.362 |
 | S5 no OTL | -1.27 | 1.48 | 105 | 0.395 |
 | S6 no γ12 control | -0.21 | 1.49 | 107 | 0.889 |
 | S7 computer-test takers only | -1.01 | 1.84 | 62 | 0.585 |

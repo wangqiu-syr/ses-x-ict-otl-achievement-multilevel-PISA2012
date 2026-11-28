@@ -1,0 +1,23 @@
+// Report 4 (preprint), Figure 1: compact design and procedure, legible at page width.
+// The full flowchart is docs/figures/phase_b_flowchart.dot. Render from the repository root:
+//   dot -Tpng -Gdpi=220 docs/figures/report_fig1_flowchart.dot -o report/figures/fig1_flowchart.png
+digraph fig1 {
+  graph [rankdir=TB, fontname="Helvetica", fontsize=16, bgcolor="white", nodesep=0.3, ranksep=0.32, pad=0.2];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=15, color="#2a78d6",
+         fillcolor="#eef4fc", margin="0.18,0.10", width=6.6];
+  edge  [color="#52514e", arrowsize=0.8, penwidth=1.2];
+
+  data  [label=<<B>1. Data</B> (no outcome model)<BR/>US PISA 2012: 4,978 students, 162 schools<BR/>H1 sample: 4,460 students, 139 schools; 11 hard data checks passed>];
+  power [label=<<B>2. Power simulation</B> (no outcome data)<BR/>minimum detectable γ<SUB>11</SUB> = 0.048 SD (80% power)>];
+  freeze[label=<<B>3. Analysis plan frozen</B>: git commit b78a414, 2026-11-21<BR/>H1, H2, H3 · decision rules · sensitivity analyses<BR/><B>Not registered</B> (decided 2026-11-22, before any model was fitted)>,
+         color="#eb6834", fillcolor="#fdf1ec"];
+  fit   [label=<<B>4. Models fitted</B> (Mplus, 5 plausible values pooled)<BR/>B0, B1, B2 for 6 outcomes × 2 ICT measures>];
+  h1    [label=<<B>5. Pre-specified tests</B><BR/>H1: γ<SUB>11</SUB> &gt; 0, z &gt; 1.96 → not supported<BR/>H2: not tested (fixed sequence)>, color="#eb6834", fillcolor="#fdf1ec"];
+  expl  [label=<<B>6. Exploratory and sensitivity analyses</B><BR/>H3 (12 cells) · 14 sensitivity runs · Mplus–WeMix cross-check<BR/>S3 and S10 specified after the H1 result (deviations 3, 4)>];
+  post  [label=<<B>7. Post hoc, after the results</B><BR/>γ<SUB>04</SUB> weighted vs unweighted (deviation 7)<BR/>equivalence test, 10% SE check (deviation 8)<BR/>null read against the minimum detectable effect (9b) · severity framing>,
+         color="#7a7974", fillcolor="#f3f2ef"];
+  log   [shape=note, fillcolor="white", color="#52514e",
+         label=<Every change since the freeze: results/b/deviations.md (rows 0–9)>];
+
+  data -> power -> freeze -> fit -> h1 -> expl -> post -> log;
+}
