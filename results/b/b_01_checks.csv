@@ -1,0 +1,29 @@
+"check","type","value","expected","pass"
+"D0_sha256","hard","b95b4160d190569961e8d98ebe8dcc8e6ee319fa7ea9532ee7d3de0138fcc818","b95b4160d190569961e8d98ebe8dcc8e6ee319fa7ea9532ee7d3de0138fcc818",TRUE
+"D1_n_students","hard","4978","4978",TRUE
+"D1_n_schools","hard","162","162",TRUE
+"D2_weighted_math_mean","hard","481.37","481 +/- 1",TRUE
+"D2_weighted_read_mean","hard","497.58","498 +/- 1",TRUE
+"D2_weighted_crea_mean","hard","511.21","511 +/- 1",TRUE
+"D3_school_vars_constant","hard","TRUE","TRUE",TRUE
+"D4_schools_ict_use","hard","146","146",TRUE
+"D4_schools_ict_resources","hard","139","139",TRUE
+"D5_r_SES_ESCS_school","hard","0.972",">= 0.90",TRUE
+"D7_variables_present","hard","all","none missing",TRUE
+"D6_formid_present","report","2572","2572 (Phase A brief)",NA
+"D6_crea_pv_without_formid","report","2406","> 0 means imputed (C1)",NA
+"D6_cmat_pv_without_formid","report","2406","",NA
+"D6_cpro_pv_without_formid","report","2406","",NA
+"D6_schools_resources_without_ratcmp15_rule","report","147","",NA
+"D6_private_schools_resources_fiml","report","9","",NA
+"D6_otl_share_per_school_min_median_max","report","0.53 0.65 0.79","",NA
+"D6_private_coding_rule","report","value labels","",NA
+"D6_urban_coding_rule","report","value labels","",NA
+"D6_missing_schools_resources_fiml_PRIV","report","3","",NA
+"D6_missing_schools_resources_fiml_TCSHORT","report","0","",NA
+"D6_missing_schools_resources_fiml_DISC_m","report","0","",NA
+"D6_missing_schools_resources_fiml_COGA_m","report","0","",NA
+"D6_missing_schools_resources_fiml_URBAN","report","0","",NA
+"D6_missing_schools_resources_fiml_SCHSIZE","report","1","",NA
+"D6_missing_schools_resources_fiml_STRATIO","report","4","",NA
+"D6_missing_schools_resources_fiml_STREL_m","report","0","",NA

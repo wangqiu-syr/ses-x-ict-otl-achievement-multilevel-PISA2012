@@ -1,0 +1,15 @@
+{
+  "title": "Does school ICT bend the socioeconomic gradient? A severe test with US PISA 2012",
+  "upload_type": "software",
+  "description": "<p>Report, code, Mplus files and results of Phase B: two-level models of 4,460 US students in 139 schools (PISA 2012) testing whether principal-reported school ICT resources moderate the within-school SES slope of digital reading (cross-level interaction). The analysis plan was frozen before any outcome model was fitted (not preregistered). H1 not supported: γ11 = −0.50 PISA points (SE 1.44), 95% CI excluding the minimum detectable effect; null across 12 outcome × ICT cells and 14 sensitivity runs, including a latent ICT factor for measurement error; Mplus and WeMix agree. The report is report/report.md; the README says how to reproduce every number.</p><p>Licences: the report text and figures are CC BY 4.0 (LICENSE-report); the code is MIT (LICENSE). The PISA 2012 data are © OECD and are not included; data/README.md explains how to obtain them.</p>",
+  "creators": [
+    {"name": "Wang, Qiu", "affiliation": "Syracuse University", "orcid": "0000-0003-1635-8050"},
+    {"name": "Zhang, Yue", "affiliation": "Google", "orcid": "0000-0002-9070-9990"}
+  ],
+  "license": "cc-by-4.0",
+  "keywords": ["socioeconomic status", "ICT", "cross-level interaction", "multilevel model", "severe test", "PISA 2012", "digital reading", "opportunity to learn"],
+  "related_identifiers": [
+    {"identifier": "10.35542/osf.io/xsv5g_v1", "relation": "continues", "scheme": "doi", "resource_type": "publication-preprint"},
+    {"identifier": "10.5281/zenodo.24407221", "relation": "continues", "scheme": "doi", "resource_type": "software"}
+  ]
+}

@@ -1,0 +1,4 @@
+body{font-family:"Inter",sans-serif;font-size:10.5pt;line-height:1.45;max-width:46em;margin:auto;color:#111;background:#fff}
+h1.title{font-size:18pt} h2{font-size:14pt;margin-top:1.6em} h3{font-size:12pt}
+table{border-collapse:collapse;font-size:8.5pt;margin:0.8em 0} th,td{border-bottom:1px solid #ccc;padding:2px 6px;text-align:left}
+img{max-width:100%} figure{margin:1em 0;page-break-inside:avoid} figcaption{font-size:9pt;color:#444}

@@ -1,0 +1,141 @@
+// Phase B design and procedure: two-level test of SES x school ICT (US PISA 2012).
+// Source of truth: docs/spec_phase_b.md (section numbers in the labels). Render from the repository root:
+//   dot -Tpng -Gdpi=200 docs/figures/phase_b_flowchart.dot -o docs/figures/phase_b_flowchart.png
+//   dot -Tsvg           docs/figures/phase_b_flowchart.dot -o docs/figures/phase_b_flowchart.svg
+digraph phase_b {
+  graph [rankdir=TB, fontname="Inter", fontsize=11, bgcolor="#fcfcfb", nodesep=0.35, ranksep=0.42,
+         pad=0.3, newrank=true, compound=true, labeljust=l];
+  node  [shape=box, style="rounded,filled", fontname="Inter", fontsize=10, color="#2a78d6",
+         fillcolor="#eef4fc", fontcolor="#0b0b0b", penwidth=1.1, margin="0.16,0.08"];
+  edge  [color="#52514e", arrowsize=0.7, penwidth=1.0, fontname="Inter", fontsize=9, fontcolor="#52514e"];
+
+  // ---------------------------------------------------------------- 0. before any fitting
+  subgraph cluster_prereg {
+    label=<<B>0  Spec and checks</B>>;
+    style="rounded,filled"; color="#d9d8d3"; fillcolor="#f6f5f2"; fontcolor="#0b0b0b"; margin=12;
+    spec   [label=<<B>Spec confirmed</B><BR/><FONT COLOR="#52514e">docs/spec_phase_b.md</FONT>>];
+    chk    [label=<<B>Checks C1–C4</B> (§11)<BR/>imputed computer-based PVs · WeMix weights<BR/>Mplus feasibility · references>];
+    spec -> chk;
+  }
+
+  // ---------------------------------------------------------------- 1b. power and freezing the plan (no outcome model)
+  subgraph cluster_reg {
+    label=<<B>1b  Power and frozen plan</B>  <FONT COLOR="#52514e">no outcome model fitted yet</FONT>>;
+    style="rounded,filled"; color="#d9d8d3"; fillcolor="#f6f5f2"; fontcolor="#0b0b0b"; margin=12;
+    power  [label=<<B>Power simulation</B> (§8)<BR/>Mplus Monte Carlo, the 139 schools' sizes<BR/>minimum detectable γ<SUB>11</SUB> and Δ<BR/><FONT COLOR="#52514e">R/b_02</FONT>>];
+    r1     [shape=note, fillcolor="#ffffff", color="#2a78d6",
+            label=<<B>Report 1: data and power</B><BR/>data checks · samples · MDE<BR/><FONT COLOR="#52514e">results/b/b_01_data.md · b_02_power.md</FONT>>];
+    osf    [shape=note, fillcolor="#ffffff", color="#2a78d6",
+            label=<<B>Report 2: frozen analysis plan</B><BR/>git commit b78a414, before any model was fitted<BR/>not preregistered · states the Phase A results seen<BR/>H1 · H2 · H3 · decision rules · MDE<BR/><FONT COLOR="#52514e">docs/spec_phase_b.md · docs/prereg_osf.md</FONT>>];
+    power -> r1 -> osf;
+  }
+
+  // ---------------------------------------------------------------- 1. data
+  subgraph cluster_data {
+    label=<<B>1a  Data preparation</B>  <FONT COLOR="#52514e">R/b_measures.R · R/b_01 (no outcome model)</FONT>>;
+    style="rounded,filled"; color="#d9d8d3"; fillcolor="#f6f5f2"; fontcolor="#0b0b0b"; margin=12;
+    raw  [shape=cylinder, fillcolor="#ffffff", color="#52514e",
+          label=<<B>PISA 2012, United States</B><BR/>student + school questionnaire extract<BR/>4,978 students · 162 schools>];
+    l1   [label=<<B>Level 1: students</B> (§3.2)<BR ALIGN="LEFT"/>SES composite (books, parental education, home possessions) · ESCS<BR ALIGN="LEFT"/>OTL: FAMCONC (missing for ~1/3 by design) · OTL_PT · EXPUREM · EXAPPLM<BR ALIGN="LEFT"/>6 outcomes × 5 plausible values, analysed as PV/100<BR ALIGN="LEFT"/>FORMID: sat the computer-based test (2,572)<BR ALIGN="LEFT"/>>];
+    l2   [label=<<B>Level 2: schools</B> (§3.3, §3.6)<BR ALIGN="LEFT"/>ICT resources (SC14, reversed) · ICT use (SC13)<BR ALIGN="LEFT"/>school means: SES, OTL, disciplinary climate, cognitive activation<BR ALIGN="LEFT"/>school type (private) · teacher shortage (TCSHORT)<BR ALIGN="LEFT"/>sensitivity only: location · size · student–teacher ratio · STUDREL<BR ALIGN="LEFT"/>>];
+    cw   [label=<<B>Centring and weights</B> (§3.4, §5)<BR/>SES, OTL centred on the observed school mean<BR/>level 1: W_FSTUWT / W_FSCHWT, scaled to school n<BR/>level 2: W_FSCHWT, scaled to number of schools>];
+    dchk [label=<<B>Data checks D0–D7</B> (§9)<BR/>SHA-256 · sample sizes · weighted means vs. OECD<BR/>Phase A school samples · r(SES, ESCS) · variables present>];
+    samp [label=<<B>Analysis samples</B> (§3.5)<BR/>schools: ICT use 146 · ICT resources 139<BR/>primary: all students with SES (FIML)<BR/>cross-check: complete cases>];
+    raw -> l1; raw -> l2; l1 -> cw; l2 -> cw; cw -> dchk -> samp;
+    {rank=same; l1 -> l2 [style=invis]}
+  }
+
+  // ---------------------------------------------------------------- model inset
+  subgraph cluster_model {
+    label=<<B>Focal model B2</B>  <FONT COLOR="#52514e">(§4; one outcome, one ICT measure, one PV)</FONT>>;
+    style="rounded,filled"; color="#d9d8d3"; fillcolor="#ffffff"; fontcolor="#0b0b0b"; margin=10;
+    node [shape=ellipse, style="filled", fillcolor="#eef4fc", color="#2a78d6", margin="0.06,0.03", fontsize=9];
+    subgraph cluster_l2 {
+      label=<<FONT COLOR="#52514e">Level 2: school j</FONT>>; style="rounded,dashed"; color="#a9a8a3"; fillcolor="#ffffff"; margin=8;
+      mICT  [label=<ICT<SUB>j</SUB>>, shape=box, style="rounded,filled"];
+      mSESb [label=<SES<SUB>b,j</SUB>>, shape=box, style="rounded,filled"];
+      mCtl  [label=<OTL<SUB>b,j</SUB> + controls>, shape=box, style="rounded,filled"];
+      mB0   [label=<β<SUB>0j</SUB> intercept>];
+      mB1   [label=<β<SUB>1j</SUB> SES slope>, fillcolor="#fdf1ec", color="#eb6834"];
+      mICT -> mB0; mSESb -> mB0; mCtl -> mB0;
+      mICT -> mB1 [color="#eb6834", penwidth=1.6, label=<  <FONT COLOR="#eb6834"><B>γ<SUB>11</SUB>: H1</B></FONT>>];
+      mSESb -> mB1 [label=<  γ<SUB>12</SUB>>];
+      {rank=same; mICT; mSESb; mCtl}
+      {rank=same; mB1 -> mB0 [style=invis]}
+    }
+    subgraph cluster_l1 {
+      label=<<FONT COLOR="#52514e">Level 1: student i</FONT>>; style="rounded,dashed"; color="#a9a8a3"; fillcolor="#ffffff"; margin=8;
+      mSESw [label=<SES<SUB>w,ij</SUB>>, shape=box, style="rounded,filled"];
+      mOTLw [label=<OTL<SUB>w,ij</SUB>>, shape=box, style="rounded,filled"];
+      mDot  [shape=point, width=0.09, color="#eb6834", fillcolor="#eb6834", label=""];
+      mY    [label=<Y<SUB>ij</SUB> achievement>, shape=box, style="rounded,filled"];
+      mSESw -> mDot [arrowhead=none]; mDot -> mY; mOTLw -> mY;
+      {rank=same; mSESw -> mOTLw [label=<  a<SUB>w</SUB>>]}   // OTLW ON SESW (within; brings OTL into FIML)
+    }
+    mB1 -> mSESw [style=invis]; mB0 -> mOTLw [style=invis];   // level 1 below level 2
+    mB1 -> mDot [color="#eb6834", style=dashed];
+    mB0 -> mY   [style=dashed];
+  }
+
+  // ---------------------------------------------------------------- 2. models and estimation
+  subgraph cluster_models {
+    label=<<B>2  Models and estimation</B>  <FONT COLOR="#52514e">each outcome × ICT measure × PV</FONT>>;
+    style="rounded,filled"; color="#eb6834"; fillcolor="#fdf6f2"; fontcolor="#0b0b0b"; margin=12; penwidth=1.3;
+    b0  [label=<<B>B0</B> null model: ICC>];
+    b1  [label=<<B>B1</B> random intercept<BR/>SES<SUB>w</SUB>, OTL<SUB>w</SUB> · school means · ICT · controls>];
+    b2  [label=<<B>B2</B> + random SES slope<BR/>ICT × SES<SUB>w</SUB> (γ<SUB>11</SUB>) · SES<SUB>b</SUB> × SES<SUB>w</SUB> (γ<SUB>12</SUB>)<BR/>bridge: SES<SUB>b</SUB> × ICT (γ<SUB>04</SUB>)>, color="#eb6834", fillcolor="#fdf1ec"];
+    b2j [label=<<B>B2-J</B> print + digital reading jointly<BR/>Δ = γ<SUB>11</SUB>(digital) − γ<SUB>11</SUB>(print)>];
+    b3  [label=<<B>B3 / S3</B> latent ICT factor (3 items)<BR/>latent product SES<SUB>b</SUB> × ICT (XWITH)<BR/>SES → OTL → Y within and between<BR/>observed school means (deviation 3)>];
+    est [label=<<B>Mplus</B> TWOLEVEL RANDOM · MLR · FIML<BR/>5 PVs pooled in R: Rubin's rules,<BR/>Barnard–Rubin df (schools)>];
+    xc  [label=<<B>Cross-check</B>: Mplus vs. WeMix<BR/>B1, B2 on complete cases<BR/>tolerances E3 · convergence E1–E2>];
+    b0 -> b1 -> b2 -> b2j;
+    b2 -> b3 [style=dashed];
+    b2 -> est; b2j -> est;
+    b1 -> xc [style=dashed]; b2 -> xc [style=dashed];
+    {rank=same; b2j; b3}
+  }
+
+  // ---------------------------------------------------------------- 3. tests
+  subgraph cluster_tests {
+    label=<<B>3  Tests</B>  <FONT COLOR="#52514e">(§7)</FONT>>;
+    style="rounded,filled"; color="#d9d8d3"; fillcolor="#f6f5f2"; fontcolor="#0b0b0b"; margin=12;
+    h1  [label=<<B>H1</B> digital reading: γ<SUB>11</SUB> &gt; 0<BR/>ICT resources · z &gt; 1.96 (one-sided p &lt; .025)>, color="#eb6834", fillcolor="#fdf1ec"];
+    h2  [label=<<B>H2</B> Δ &gt; 0<BR/>one-sided α = .05>, color="#eb6834", fillcolor="#fdf1ec"];
+    h3  [label=<<B>H3</B> exploratory, two-sided<BR/>12 γ<SUB>11</SUB>: 6 outcomes × 2 ICT measures<BR/>BH, q = .05 · sign pattern as counts>];
+    rep0 [label=<<B>Reported, not tested</B><BR/>bridge γ<SUB>04</SUB> · ESCS beside every estimate>];
+    stop [shape=plain, style="", label=<<FONT COLOR="#52514e">not rejected:<BR/>stop; H2 reported, not tested</FONT>>];
+    h1 -> h2 [label="  rejected"];
+    h1 -> stop [style=dashed, arrowhead=none];
+    {rank=same; h1; h3}
+    h3 -> rep0 [style=invis];
+  }
+
+  // ---------------------------------------------------------------- 4. sensitivity and report
+  subgraph cluster_report {
+    label=<<B>4  Sensitivity analyses and reports</B>  <FONT COLOR="#52514e">(§12, §13, §14)</FONT>>;
+    style="rounded,filled"; color="#d9d8d3"; fillcolor="#f6f5f2"; fontcolor="#0b0b0b"; margin=12;
+    sens [shape=plain, style="", label=<
+      <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#d9d8d3" BGCOLOR="#ffffff">
+        <TR><TD ALIGN="LEFT" COLSPAN="2"><B>Sensitivity analyses</B> (reported, never decisive)</TD></TR>
+        <TR><TD ALIGN="LEFT">S1 ESCS · S2 complete cases · S3 latent ICT factor (vs. S3-ref)</TD><TD ALIGN="LEFT">S4 other OTL measures · S5 no OTL · S6 no γ<SUB>12</SUB></TD></TR>
+        <TR><TD ALIGN="LEFT">S7 students who sat the computer-based test</TD><TD ALIGN="LEFT">S8 school weights only · S9 unweighted</TD></TR>
+        <TR><TD ALIGN="LEFT">S10 digital reading net of print reading</TD><TD ALIGN="LEFT">S11 controls also moderate the slope · S12 extra controls</TD></TR>
+      </TABLE>>];
+    outs [label=<<B>Machine outputs</B><BR/>results/b/b03_pooled.csv · b04_pooled.csv<BR/>b05_crosscheck.csv · deviations.md (7)>];
+    r3   [shape=note, fillcolor="#ffffff", color="#2a78d6",
+          label=<<B>Report 3: results</B><BR/>confirmatory H1, H2 first; then H3, S1–S12, S3, γ<SUB>04</SUB><BR/>cross-check and deviations as appendices<BR/><FONT COLOR="#52514e">results/b/summary.md</FONT>>];
+    r4   [shape=note, fillcolor="#ffffff", color="#2a78d6",
+          label=<<B>Report 4: study report / paper</B><BR/>with literature and discussion; PDF for a preprint<BR/><FONT COLOR="#52514e">report/report.md</FONT>>];
+    sens -> outs -> r3 -> r4;
+  }
+
+  // ---------------------------------------------------------------- links between stages
+  chk  -> raw   [lhead=cluster_data];
+  samp -> power [lhead=cluster_reg, label="  school sizes"];
+  osf  -> b0    [lhead=cluster_models, label="  frozen"];
+  mY   -> b2    [ltail=cluster_model, style=dashed, arrowhead=none, color="#a9a8a3"];
+  est  -> h1;
+  est  -> h3;
+  h2   -> sens  [lhead=cluster_report];
+  h3   -> sens  [lhead=cluster_report];
+}

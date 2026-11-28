@@ -1,0 +1,72 @@
+// S3 option 3 (not adopted; a deviation if chosen): latent centring with a random SES slope,
+// ESTIMATOR = BAYES, drawn in Mplus's diagram conventions like docs/figures/b2_mplus_model.dot.
+// Render from the repository root:
+//   dot -Tpng -Gdpi=200 docs/figures/s3_bayes_mplus.dot -o docs/figures/s3_bayes_mplus.png
+//   dot -Tsvg           docs/figures/s3_bayes_mplus.dot -o docs/figures/s3_bayes_mplus.svg
+digraph s3b {
+  graph [rankdir=TB, fontname="Inter", fontsize=11, bgcolor="#fcfcfb", nodesep=0.45, ranksep=0.55,
+         pad=0.3, newrank=true, compound=true, labeljust=l];
+  node  [fontname="Inter", fontsize=10, color="#2a78d6", fillcolor="#eef4fc", style="filled", penwidth=1.1];
+  edge  [color="#52514e", arrowsize=0.7, penwidth=1.0, fontname="Inter", fontsize=9, fontcolor="#52514e"];
+
+  title [shape=plain, style="", label=<<B>S3 with ESTIMATOR = BAYES</B>: <FONT COLOR="#52514e">squares = observed, circles = latent; school means of SES and OTL are latent (Lüdtke et al., 2008)</FONT>>];
+
+  // ---------------------------------------------------------------- between level
+  subgraph cluster_between {
+    label=<<B>Between level: school j</B>  <FONT COLOR="#52514e">(%BETWEEN%)</FONT>>;
+    style="rounded,filled"; color="#d9d8d3"; fillcolor="#f6f5f2"; margin=14;
+    ict  [shape=box, label=<<B>ICTR</B><BR/><FONT POINT-SIZE="8">ICT resources (z)</FONT>>, color="#eb6834", fillcolor="#fdf1ec", penwidth=1.6];
+    ctl  [shape=box, label=<<B>Controls</B><BR/><FONT POINT-SIZE="8">PRIV · TCSH · DISC · COGA</FONT>>];
+    sesb [shape=circle, width=0.95, fixedsize=true, label=<<B>SESR</B><SUB>b</SUB><BR/><FONT POINT-SIZE="8">latent<BR/>school mean</FONT>>];
+    otlb [shape=circle, width=0.95, fixedsize=true, label=<<B>OTLR</B><SUB>b</SUB><BR/><FONT POINT-SIZE="8">latent<BR/>school mean</FONT>>];
+    yb   [shape=circle, width=0.95, fixedsize=true, label=<<B>Y</B><SUB>b</SUB><BR/><FONT POINT-SIZE="8">random<BR/>intercept</FONT>>];
+    sb   [shape=circle, width=0.95, fixedsize=true, label=<<B>s</B><BR/><FONT POINT-SIZE="8">random<BR/>SES slope</FONT>>, color="#eb6834", fillcolor="#fdf1ec", penwidth=1.6];
+    {rank=same; ctl; sesb; ict}
+    {rank=same; otlb}
+    {rank=same; yb; sb}
+    sesb -> otlb [label=<  a<SUB>b</SUB>>];
+    ict  -> otlb [label=<  >]; ctl -> otlb;
+    otlb -> yb   [label=<  b<SUB>b</SUB>>];
+    sesb -> yb   [label=<  γ<SUB>01</SUB>>];
+    ict  -> yb   [label=<  γ<SUB>03</SUB>>];
+    ctl  -> yb   [label=<  γ<SUB>0c</SUB>>];
+    sesb -> sb   [label=<  γ<SUB>12</SUB>>];
+    ict  -> sb   [color="#eb6834", penwidth=2.2, fontcolor="#eb6834", label=<  <B>γ<SUB>11</SUB> (H1 under<BR/>  latent centring)</B>>];
+    yb -> sb [dir=both, style=dashed, arrowsize=0.5, constraint=false, label=<  τ<SUB>01</SUB>>];
+    ry [shape=plain, style="", label=<<FONT POINT-SIZE="8" COLOR="#52514e">u<SUB>0j</SUB> (τ<SUB>00</SUB>)</FONT>>];
+    rs [shape=plain, style="", label=<<FONT POINT-SIZE="8" COLOR="#52514e">u<SUB>1j</SUB> (τ<SUB>11</SUB>)</FONT>>];
+    ry -> yb [arrowsize=0.5, color="#a9a8a3"]; rs -> sb [arrowsize=0.5, color="#a9a8a3"];
+  }
+
+  // ---------------------------------------------------------------- within level
+  subgraph cluster_within {
+    label=<<B>Within level: student i in school j</B>  <FONT COLOR="#52514e">(%WITHIN%; under BAYES the arrows use the latent within parts)</FONT>>;
+    style="rounded,filled"; color="#d9d8d3"; fillcolor="#ffffff"; margin=14;
+    sesw [shape=box, label=<<B>SESR</B><BR/><FONT POINT-SIZE="8">raw SES = SESR<SUB>b,j</SUB> + SESR<SUB>w,ij</SUB></FONT>>];
+    otlw [shape=box, label=<<B>OTLR</B><BR/><FONT POINT-SIZE="8">raw OTL = OTLR<SUB>b,j</SUB> + OTLR<SUB>w,ij</SUB><BR/>(missing for 1/3: imputed by MCMC)</FONT>>];
+    dot  [shape=circle, width=0.13, fixedsize=true, label="", color="#eb6834", fillcolor="#eb6834",
+          xlabel=<<FONT COLOR="#eb6834"><B>s</B></FONT>>];
+    yw   [shape=box, label=<<B>Y</B><BR/><FONT POINT-SIZE="8">digital reading PV / 10</FONT>>];
+    ew   [shape=plain, style="", label=<<FONT POINT-SIZE="8" COLOR="#52514e">e<SUB>ij</SUB> (σ²)</FONT>>];
+    {rank=same; sesw; otlw}
+    sesw -> otlw [label=<  a<SUB>w</SUB>>];
+    sesw -> dot [arrowhead=none];
+    dot  -> yw;
+    otlw -> yw [label=<  b<SUB>w</SUB>>];
+    ew -> yw [arrowsize=0.5, color="#a9a8a3"];
+  }
+
+  // ---------------------------------------------------------------- links between levels and notes
+  yb -> otlw [style=invis, weight=8]; sb -> sesw [style=invis, weight=8];
+  sb -> dot [style=dashed, color="#eb6834", arrowhead=none, constraint=false];
+  title -> sesb [style=invis, lhead=cluster_between];
+
+  notes [shape=box, style="rounded,filled", color="#d9d8d3", fillcolor="#ffffff", fontsize=9, label=<
+    <B>Bayes estimation (Mplus defaults unless set)</B><BR ALIGN="LEFT"/>
+    Priors: coefficients and intercepts N(0, 10<SUP>10</SUP>); variances IG(−1, 0); covariance matrices IW(0, −p−1)<BR ALIGN="LEFT"/>
+    MCMC: Gibbs sampler, 2 chains; converged when PSR &lt; 1.05 (set BITERATIONS = 50000 (20000), THIN = 5)<BR ALIGN="LEFT"/>
+    Indirect effects (MODEL CONSTRAINT): ind<SUB>w</SUB> = a<SUB>w</SUB>·b<SUB>w</SUB>,  ind<SUB>b</SUB> = a<SUB>b</SUB>·b<SUB>b</SUB><BR ALIGN="LEFT"/>
+    H1 analogue: posterior P(γ<SUB>11</SUB> ≤ 0) &lt; .025 (the lower 95% credible limit above 0)<BR ALIGN="LEFT"/>
+    SESR<SUB>b</SUB> and OTLR<SUB>b</SUB> are the between parts of the observed SESR and OTLR (no centring in R)<BR ALIGN="LEFT"/>>];
+  yw -> notes [style=invis];
+}

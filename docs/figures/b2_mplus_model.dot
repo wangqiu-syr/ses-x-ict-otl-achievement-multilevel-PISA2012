@@ -1,0 +1,69 @@
+// Model B2 drawn in Mplus's diagram conventions (spec section 4): the random SES slope s is a latent
+// variable at the school level, and school ICT predicts it (gamma11 = H1).
+// Render from the repository root:
+//   dot -Tpng -Gdpi=200 docs/figures/b2_mplus_model.dot -o docs/figures/b2_mplus_model.png
+//   dot -Tsvg           docs/figures/b2_mplus_model.dot -o docs/figures/b2_mplus_model.svg
+digraph b2 {
+  graph [rankdir=TB, fontname="Inter", fontsize=11, bgcolor="#fcfcfb", nodesep=0.45, ranksep=0.55,
+         pad=0.3, newrank=true, compound=true, labeljust=l];
+  node  [fontname="Inter", fontsize=10, color="#2a78d6", fillcolor="#eef4fc", style="filled", penwidth=1.1];
+  edge  [color="#52514e", arrowsize=0.7, penwidth=1.0, fontname="Inter", fontsize=9, fontcolor="#52514e"];
+
+  title [shape=plain, style="", label=<<B>Model B2 in Mplus terms</B>: <FONT COLOR="#52514e">squares = observed variables, circles = latent (random) effects</FONT>>];
+
+  // ---------------------------------------------------------------- between level
+  subgraph cluster_between {
+    label=<<B>Between level: school j</B>  <FONT COLOR="#52514e">(%BETWEEN%)</FONT>>;
+    style="rounded,filled"; color="#d9d8d3"; fillcolor="#f6f5f2"; margin=14;
+    ict   [shape=box, label=<<B>ICT</B><BR/><FONT POINT-SIZE="8">ICT resources (z)</FONT>>, color="#eb6834", fillcolor="#fdf1ec", penwidth=1.6];
+    sesb  [shape=box, label=<<B>SESB</B><BR/><FONT POINT-SIZE="8">school-mean SES</FONT>>];
+    otlb  [shape=box, label=<<B>OTLB</B><BR/><FONT POINT-SIZE="8">school-mean OTL</FONT>>];
+    ctl   [shape=box, label=<<B>Controls</B><BR/><FONT POINT-SIZE="8">PRIV · TCSH · DISC · COGA</FONT>>];
+    sxi   [shape=box, label=<<B>SESB × ICT</B><BR/><FONT POINT-SIZE="8">bridge term</FONT>>, style="filled,dashed"];
+    yb    [shape=circle, width=0.9, fixedsize=true, label=<<B>Y</B><BR/><FONT POINT-SIZE="8">random<BR/>intercept</FONT>>];
+    sb    [shape=circle, width=0.9, fixedsize=true, label=<<B>s</B><BR/><FONT POINT-SIZE="8">random<BR/>SES slope</FONT>>, color="#eb6834", fillcolor="#fdf1ec", penwidth=1.6];
+    {rank=same; ctl; otlb; sesb; ict; sxi}
+    {rank=same; yb; sb}
+    ctl  -> yb [label=<  γ<SUB>0c</SUB>>];
+    otlb -> yb [label=<  γ<SUB>02</SUB>>];
+    sesb -> yb [label=<  γ<SUB>01</SUB>>];
+    ict  -> yb [label=<  γ<SUB>03</SUB>>];
+    sxi  -> yb [label=<  γ<SUB>04</SUB>>, style=dashed];
+    sesb -> sb [label=<  γ<SUB>12</SUB>>];
+    ict  -> sb [color="#eb6834", penwidth=2.2, fontcolor="#eb6834", label=<  <B>γ<SUB>11</SUB> = H1</B>>];
+    yb -> sb [dir=both, style=dashed, arrowsize=0.5, constraint=false, label=<  τ<SUB>01</SUB>>];
+    ry [shape=plain, style="", label=<<FONT POINT-SIZE="8" COLOR="#52514e">u<SUB>0j</SUB> (τ<SUB>00</SUB>)</FONT>>];
+    rs [shape=plain, style="", label=<<FONT POINT-SIZE="8" COLOR="#52514e">u<SUB>1j</SUB> (τ<SUB>11</SUB>)</FONT>>];
+    ry -> yb [arrowsize=0.5, color="#a9a8a3"]; rs -> sb [arrowsize=0.5, color="#a9a8a3"];
+  }
+
+  // ---------------------------------------------------------------- within level
+  subgraph cluster_within {
+    label=<<B>Within level: student i in school j</B>  <FONT COLOR="#52514e">(%WITHIN%)</FONT>>;
+    style="rounded,filled"; color="#d9d8d3"; fillcolor="#ffffff"; margin=14;
+    sesw [shape=box, label=<<B>SESW</B><BR/><FONT POINT-SIZE="8">SES − school mean</FONT>>];
+    otlw [shape=box, label=<<B>OTLW</B><BR/><FONT POINT-SIZE="8">OTL − school mean<BR/>(FIML: missing for 1/3)</FONT>>];
+    dot  [shape=circle, width=0.13, fixedsize=true, label="", color="#eb6834", fillcolor="#eb6834",
+          xlabel=<<FONT COLOR="#eb6834"><B>s</B></FONT>>];
+    yw   [shape=box, label=<<B>Y</B><BR/><FONT POINT-SIZE="8">digital reading PV / 10</FONT>>];
+    ew   [shape=plain, style="", label=<<FONT POINT-SIZE="8" COLOR="#52514e">e<SUB>ij</SUB> (σ²)</FONT>>];
+    {rank=same; otlw; sesw}
+    sesw -> otlw [label=<  a<SUB>w</SUB>>];   // OTLW ON SESW
+    sesw -> dot [arrowhead=none];
+    dot  -> yw;
+    otlw -> yw [label=<  γ<SUB>20</SUB>>];
+    ew -> yw [arrowsize=0.5, color="#a9a8a3"];
+  }
+
+  // ---------------------------------------------------------------- links between levels
+  yb  -> otlw [style=invis, weight=8]; sb -> sesw [style=invis, weight=8];   // within level under between level
+  sb  -> dot [style=dashed, color="#eb6834", arrowhead=none, constraint=false, xlabel=<<FONT COLOR="#eb6834">same s, varies<BR/>across schools</FONT>>];
+
+  // ---------------------------------------------------------------- Mplus syntax
+  syntax [shape=note, fillcolor="#ffffff", color="#52514e", fontname="DejaVu Sans Mono", fontsize=9,
+          label=<<B>Mplus MODEL command</B> (one PV, ICT resources)<BR ALIGN="LEFT"/><BR ALIGN="LEFT"/>%WITHIN%<BR ALIGN="LEFT"/>  s | y ON sesw;     ! random slope s<BR ALIGN="LEFT"/>  y ON otlw;<BR ALIGN="LEFT"/>  otlw ON sesw;      ! OTL into the model (FIML)<BR ALIGN="LEFT"/>%BETWEEN%<BR ALIGN="LEFT"/>  y ON sesb otlb ict priv tcsh disc coga sesbxict;<BR ALIGN="LEFT"/>  s ON ict (g11)     ! H1: g11 &gt; 0<BR ALIGN="LEFT"/>       sesb (g12);<BR ALIGN="LEFT"/>  y WITH s;          ! tau01<BR ALIGN="LEFT"/><BR ALIGN="LEFT"/><FONT COLOR="#52514e">ANALYSIS: TYPE = TWOLEVEL RANDOM; ESTIMATOR = MLR;</FONT><BR ALIGN="LEFT"/><FONT COLOR="#52514e">WEIGHT = w1; BWEIGHT = w2; (scaled in R)</FONT><BR ALIGN="LEFT"/>>];
+
+  title -> ctl [style=invis];
+  yw -> syntax [style=invis];
+  {rank=same; yw; syntax}
+}

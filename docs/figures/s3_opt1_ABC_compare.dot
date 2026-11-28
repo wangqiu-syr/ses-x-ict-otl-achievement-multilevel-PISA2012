@@ -1,0 +1,57 @@
+// Side by side: S3 option 1 with bridge A (none), B (observed product), C (latent product). Between level only;
+// the within level is the same in all three (s | Y ON SESW; Y ON OTLW; OTLW ON SESW). Chosen: C (2026-11-23).
+//   dot -Tpng -Gdpi=200 docs/figures/s3_opt1_ABC_compare.dot -o docs/figures/s3_opt1_ABC_compare.png
+digraph abc {
+  graph [rankdir=TB, fontname="Inter", fontsize=11, bgcolor="#fcfcfb", nodesep=0.3, ranksep=0.5, pad=0.3, newrank=true, labeljust=l];
+  node  [fontname="Inter", fontsize=10, color="#2a78d6", fillcolor="#eef4fc", style="filled", penwidth=1.1];
+  edge  [color="#52514e", arrowsize=0.6, fontname="Inter", fontsize=9, fontcolor="#52514e"];
+  title [shape=plain, style="", label=<<B>S3 option 1: the bridge term, side by side</B> <FONT COLOR="#52514e">(between level; within level identical; γ11 corrected in all three)</FONT>>];
+  subgraph cluster_A {
+    label=<<B>A: no bridge</B><BR/><FONT COLOR="#52514e" POINT-SIZE="9">Y<SUB>b</SUB> has no SESB × ICT term; closed-form ML</FONT>>; style="rounded,filled"; color="#d9d8d3"; fillcolor="#f6f5f2"; margin=12;
+    iA [shape=box, label=<<B>IRC1–3</B><BR/><FONT POINT-SIZE="8">3 items</FONT>>];
+    etaA [shape=circle, width=0.75, fixedsize=true, label=<<B>η</B><BR/><FONT POINT-SIZE="8">ICT</FONT>>, color="#eb6834", fillcolor="#fdf1ec", penwidth=1.5];
+    sesbA [shape=box, label=<<B>SESB</B>>];
+    restA [shape=box, label=<<FONT POINT-SIZE="8">OTLB, controls</FONT>>];
+    yA [shape=circle, width=0.7, fixedsize=true, label=<<B>Y</B><BR/><FONT POINT-SIZE="7">intercept</FONT>>];
+    sA [shape=circle, width=0.7, fixedsize=true, label=<<B>s</B><BR/><FONT POINT-SIZE="7">SES slope</FONT>>, color="#eb6834", fillcolor="#fdf1ec"];
+    iA -> etaA [dir=back, label=<  λ>];
+    etaA -> yA [label=<  γ<SUB>03</SUB>>]; sesbA -> yA [label=<  γ<SUB>01</SUB>>]; restA -> yA;
+    etaA -> sA [color="#eb6834", penwidth=2, label=<  <B>γ<SUB>11</SUB></B>>, fontcolor="#eb6834"]; sesbA -> sA [label=<  γ<SUB>12</SUB>>];
+    {rank=same; yA; sA}
+  }
+  subgraph cluster_B {
+    label=<<B>B: observed product</B><BR/><FONT COLOR="#52514e" POINT-SIZE="9">SESB × ICTR; ICT error stays in γ<SUB>04</SUB> (product reliability ≈ .72)</FONT>>; style="rounded,filled"; color="#d9d8d3"; fillcolor="#f6f5f2"; margin=12;
+    iB [shape=box, label=<<B>IRC1–3</B><BR/><FONT POINT-SIZE="8">3 items</FONT>>];
+    etaB [shape=circle, width=0.75, fixedsize=true, label=<<B>η</B><BR/><FONT POINT-SIZE="8">ICT</FONT>>, color="#eb6834", fillcolor="#fdf1ec", penwidth=1.5];
+    sesbB [shape=box, label=<<B>SESB</B>>];
+    restB [shape=box, label=<<FONT POINT-SIZE="8">OTLB, controls</FONT>>];
+    yB [shape=circle, width=0.7, fixedsize=true, label=<<B>Y</B><BR/><FONT POINT-SIZE="7">intercept</FONT>>];
+    sB [shape=circle, width=0.7, fixedsize=true, label=<<B>s</B><BR/><FONT POINT-SIZE="7">SES slope</FONT>>, color="#eb6834", fillcolor="#fdf1ec"];
+    iB -> etaB [dir=back, label=<  λ>];
+    etaB -> yB [label=<  γ<SUB>03</SUB>>]; sesbB -> yB [label=<  γ<SUB>01</SUB>>]; restB -> yB;
+    etaB -> sB [color="#eb6834", penwidth=2, label=<  <B>γ<SUB>11</SUB></B>>, fontcolor="#eb6834"]; sesbB -> sB [label=<  γ<SUB>12</SUB>>];
+    pB [shape=box, label=<<B>SESB × ICTR</B><BR/><FONT POINT-SIZE="8">DEFINE</FONT>>, color="#8a6d00", fillcolor="#fff6d6"];
+    pB -> yB [label=<  γ<SUB>04</SUB>>];
+    ictrB [shape=box, label=<<B>ICTR</B><BR/><FONT POINT-SIZE="8">observed composite</FONT>>, color="#8a6d00", fillcolor="#fff6d6"];
+    ictrB -> pB [arrowhead=none, style=dashed]; sesbB -> pB [arrowhead=none, style=dashed];
+    {rank=same; yB; sB}
+  }
+  subgraph cluster_C {
+    label=<<B>C: latent product (chosen)</B><BR/><FONT COLOR="#52514e" POINT-SIZE="9">SESB × η via XWITH; linear in η, 1-dim integration in Mplus</FONT>>; style="rounded,filled"; color="#d9d8d3"; fillcolor="#f6f5f2"; margin=12;
+    iC [shape=box, label=<<B>IRC1–3</B><BR/><FONT POINT-SIZE="8">3 items</FONT>>];
+    etaC [shape=circle, width=0.75, fixedsize=true, label=<<B>η</B><BR/><FONT POINT-SIZE="8">ICT</FONT>>, color="#eb6834", fillcolor="#fdf1ec", penwidth=1.5];
+    sesbC [shape=box, label=<<B>SESB</B>>];
+    restC [shape=box, label=<<FONT POINT-SIZE="8">OTLB, controls</FONT>>];
+    yC [shape=circle, width=0.7, fixedsize=true, label=<<B>Y</B><BR/><FONT POINT-SIZE="7">intercept</FONT>>];
+    sC [shape=circle, width=0.7, fixedsize=true, label=<<B>s</B><BR/><FONT POINT-SIZE="7">SES slope</FONT>>, color="#eb6834", fillcolor="#fdf1ec"];
+    iC -> etaC [dir=back, label=<  λ>];
+    etaC -> yC [label=<  γ<SUB>03</SUB>>]; sesbC -> yC [label=<  γ<SUB>01</SUB>>]; restC -> yC;
+    etaC -> sC [color="#eb6834", penwidth=2, label=<  <B>γ<SUB>11</SUB></B>>, fontcolor="#eb6834"]; sesbC -> sC [label=<  γ<SUB>12</SUB>>];
+    pC [shape=ellipse, label=<<B>SESB × η</B><BR/><FONT POINT-SIZE="8">XWITH</FONT>>, color="#eb6834", fillcolor="#fdf1ec"];
+    pC -> yC [label=<  γ<SUB>04</SUB>>];
+    etaC -> pC [arrowhead=none, style=dashed, color="#eb6834"]; sesbC -> pC [arrowhead=none, style=dashed];
+    {rank=same; yC; sC}
+  }
+  title -> iA [style=invis]; title -> iB [style=invis]; title -> iC [style=invis];
+  {rank=same; iA; iB; iC}
+}

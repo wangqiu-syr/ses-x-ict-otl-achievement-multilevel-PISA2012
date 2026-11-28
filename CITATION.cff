@@ -1,0 +1,54 @@
+cff-version: 1.2.0
+message: "If you use the report or its results, please cite the EdArXiv preprint (preferred-citation; DOI added after moderation); if you use the code, please cite the software (Zenodo DOI, added after the release)."
+type: software
+title: "Does school ICT bend the socioeconomic gradient? A severe test with US PISA 2012"
+version: "1.0.0"
+date-released: "2026-11-28"
+# Zenodo reads a single license string. The code is MIT (LICENSE); the report text and
+# figures are CC BY 4.0 (LICENSE-report).
+license: MIT
+repository-code: "https://github.com/wangqiu-syr/ses-olt-achievement-multilevel-PISA2012"
+keywords:
+  - socioeconomic status
+  - ICT
+  - cross-level interaction
+  - multilevel model
+  - severe test
+  - PISA 2012
+  - digital reading
+  - opportunity to learn
+authors:
+  - family-names: Wang
+    given-names: Qiu
+    affiliation: Syracuse University
+    orcid: "https://orcid.org/0000-0003-1635-8050"
+  - family-names: Zhang
+    given-names: Yue
+    affiliation: Google
+    orcid: "https://orcid.org/0000-0002-9070-9990"
+preferred-citation:
+  type: article
+  status: preprint
+  title: "Does school ICT bend the socioeconomic gradient? A severe test with US PISA 2012"
+  authors:
+    - family-names: Wang
+      given-names: Qiu
+      affiliation: Syracuse University
+      orcid: "https://orcid.org/0000-0003-1635-8050"
+    - family-names: Zhang
+      given-names: Yue
+      affiliation: Google
+      orcid: "https://orcid.org/0000-0002-9070-9990"
+  journal: "EdArXiv"
+  year: 2026
+references:
+  - type: article
+    title: "Opportunity to learn, socioeconomic status and school ICT in US achievement: From TIMSS 2011 to PISA 2012"
+    authors:
+      - family-names: Wang
+        given-names: Qiu
+      - family-names: Zhang
+        given-names: Yue
+    journal: "EdArXiv"
+    year: 2026
+    doi: "10.35542/osf.io/xsv5g_v1"
