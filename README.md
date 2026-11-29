@@ -21,6 +21,10 @@ This repository is the replication package for the report, the second phase (Pha
 
 ## Study plan and status
 
+![Figure 1 of the report: design and procedure, in the order of the commit record.](report/figures/fig1_flowchart.png)
+
+*Figure 1 of the report. Design and procedure, in the order of the commit record: data, power simulation, the plan frozen before any outcome model was fitted (not registered), models, pre-specified tests, exploratory and sensitivity analyses, and post hoc interpretation.*
+
 | Step | What | Status |
 |---|---|---|
 | Phase A | School-level PLS-SEM of TIMSS 2011 and PISA 2012 (96 models); the signal | Done (see the Phase A repository) |
