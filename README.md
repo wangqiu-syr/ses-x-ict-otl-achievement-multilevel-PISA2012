@@ -1,4 +1,4 @@
-# Do school ICT resources bend the socioeconomic gradient? A within-school test with US PISA 2012
+# Do school ICT resources bend the within-school socioeconomic gradient? A two-level test with US PISA 2012
 
 [Qiu Wang](https://orcid.org/0000-0003-1635-8050) (Syracuse University) and [Yue Zhang](https://orcid.org/0000-0002-9070-9990) (Google) · Version 1.0.0 · November 2026 · **[Read the report](report/report.md)** ([PDF](report/report.pdf))
 
@@ -77,9 +77,9 @@ Steps 3–6 can be rerun from the committed Mplus outputs with `B02_ONLY=parse`,
 
 ## How to cite
 
-The report: Wang, Q., & Zhang, Y. (2026). *Do school ICT resources bend the socioeconomic gradient? A within-school test with US PISA 2012* [Preprint]. EdArXiv. DOI to be added.
+The report: Wang, Q., & Zhang, Y. (2026). *Do school ICT resources bend the within-school socioeconomic gradient? A two-level test with US PISA 2012* [Preprint]. EdArXiv. DOI to be added.
 
-The code and results: Wang, Q., & Zhang, Y. (2026). *Do school ICT resources bend the socioeconomic gradient? A within-school test with US PISA 2012* (Version 1.0.0) [Computer software and report]. Zenodo. DOI to be added.
+The code and results: Wang, Q., & Zhang, Y. (2026). *Do school ICT resources bend the within-school socioeconomic gradient? A two-level test with US PISA 2012* (Version 1.0.0) [Computer software and report]. Zenodo. DOI to be added.
 
 ## License
 

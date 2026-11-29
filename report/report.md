@@ -1,5 +1,5 @@
 ---
-title: "Do school ICT resources bend the socioeconomic gradient? A within-school test with US PISA 2012"
+title: "Do school ICT resources bend the within-school socioeconomic gradient? A two-level test with US PISA 2012"
 subtitle: "EdArXiv preprint, version 1.0.0"
 author: "Qiu Wang (Syracuse University, ORCID 0000-0003-1635-8050) and Yue Zhang (Google, ORCID 0000-0002-9070-9990)"
 date: "November 2026"

@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use the report or its results, please cite the EdArXiv preprint (preferred-citation; DOI added after moderation); if you use the code, please cite the software (Zenodo DOI, added after the release)."
 type: software
-title: "Do school ICT resources bend the socioeconomic gradient? A within-school test with US PISA 2012"
+title: "Do school ICT resources bend the within-school socioeconomic gradient? A two-level test with US PISA 2012"
 version: "1.0.0"
 date-released: "2026-11-28"
 # Zenodo reads a single license string. The code is MIT (LICENSE); the report text and
@@ -29,7 +29,7 @@ authors:
 preferred-citation:
   type: article
   status: preprint
-  title: "Do school ICT resources bend the socioeconomic gradient? A within-school test with US PISA 2012"
+  title: "Do school ICT resources bend the within-school socioeconomic gradient? A two-level test with US PISA 2012"
   authors:
     - family-names: Wang
       given-names: Qiu
