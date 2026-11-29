@@ -1,9 +1,17 @@
 cff-version: 1.2.0
-message: "If you use the report or its results, please cite the EdArXiv preprint (preferred-citation; DOI added after moderation); if you use the code, please cite the software (Zenodo DOI, added after the release)."
+message: "If you use the report or its results, please cite the EdArXiv preprint (preferred-citation; DOI added after moderation); if you use the code, please cite the software (Zenodo concept DOI 10.5281/zenodo.24665331, all versions)."
 type: software
 title: "Do school ICT resources bend the within-school socioeconomic gradient? A two-level test with US PISA 2012"
-version: "1.0.0"
-date-released: "2026-11-28"
+version: "1.0.1"
+date-released: "2026-11-30"
+doi: "10.5281/zenodo.24665331"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24665331"
+    description: "Zenodo concept DOI (all versions; resolves to the latest)"
+  - type: doi
+    value: "10.5281/zenodo.24665332"
+    description: "Zenodo DOI of release v1.0.0 (the EdArXiv preprint PDF)"
 # Zenodo reads a single license string. The code is MIT (LICENSE); the report text and
 # figures are CC BY 4.0 (LICENSE-report).
 license: MIT

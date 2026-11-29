@@ -1,10 +1,10 @@
 # Do school ICT resources bend the within-school socioeconomic gradient? A two-level test with US PISA 2012
 
-Qiu Wang (Syracuse University) and Yue Zhang (Google) · Version 1.0.0 · November 2026 · [Read the report (PDF)](report/report.pdf)
+Qiu Wang (Syracuse University) and Yue Zhang (Google) · Version 1.0.1 · November 2026 · [Read the report (PDF)](report/report.pdf)
 
 The preprint posted on EdArXiv is `report/report.pdf` of release v1.0.0; later releases change only this README and the citation metadata.
 
-Preprint: EdArXiv, DOI to be added after posting. Software archive: Zenodo, DOI to be added after the release.
+Preprint: EdArXiv, DOI to be added after posting. Software archive: Zenodo, [doi:10.5281/zenodo.24665331](https://doi.org/10.5281/zenodo.24665331) (all versions; resolves to the latest). Release v1.0.0 alone: [doi:10.5281/zenodo.24665332](https://doi.org/10.5281/zenodo.24665332).
 
 This repository is the replication package for the report, the second phase (Phase B) of a project. Phase A ([wangqiu-syr/ses-olt-achievement-TIMSS2011vsPISA2012](https://github.com/wangqiu-syr/ses-olt-achievement-TIMSS2011vsPISA2012); preprint [doi:10.35542/osf.io/xsv5g_v1](https://doi.org/10.35542/osf.io/xsv5g_v1); code [doi:10.5281/zenodo.24407221](https://doi.org/10.5281/zenodo.24407221)) found, at school level, a borderline sign that school ICT resources steepen the SES slope of digital reading. Phase B asks whether that moderation appears within schools, in two-level models of 4,460 US students in 139 schools.
 
@@ -34,7 +34,7 @@ This repository is the replication package for the report, the second phase (Pha
 | Report 1 | Data checks and power simulation | Done |
 | Models | B0–B2, B2-J, sensitivity S1–S12, Mplus–WeMix cross-check | Done |
 | Reports 3 and 4 | Full results and the study report | Done |
-| Release | Public repository and Zenodo release v1.0.0, whose `report/report.pdf` is the preprint posted on EdArXiv; the Zenodo DOI is then added to this README and `CITATION.cff` (v1.0.1) | In progress |
+| Release | Public repository and Zenodo release v1.0.0, whose `report/report.pdf` is the preprint posted on EdArXiv; the Zenodo DOI is then added to this README and `CITATION.cff` (v1.0.1) | Done |
 | After posting | EdArXiv DOI added to this README and `CITATION.cff` (v1.0.2) | Planned |
 
 **Hypotheses.** H1 (pre-specified, one-sided): ICT resources steepen the within-school SES slope of digital reading. H2 (pre-specified, one-sided, tested only if H1 is supported): the moderation is larger for digital than for print reading. H3 (exploratory): the sign of γ11 depends on the kind of ICT. The bridge estimate γ04 (between-school) is reported, not tested.
@@ -184,7 +184,7 @@ The data come from the OECD's Programme for International Student Assessment (PI
 
 The report (preprint): Wang, Q., & Zhang, Y. (2026). *Do school ICT resources bend the within-school socioeconomic gradient? A two-level test with US PISA 2012* [Preprint]. EdArXiv. DOI to be added.
 
-The code and results: Wang, Q., & Zhang, Y. (2026). *Do school ICT resources bend the within-school socioeconomic gradient? A two-level test with US PISA 2012* (Version 1.0.0) [Computer software and report]. Zenodo. DOI to be added.
+The code and results: Wang, Q., & Zhang, Y. (2026). *Do school ICT resources bend the within-school socioeconomic gradient? A two-level test with US PISA 2012* [Computer software and report]. Zenodo. https://doi.org/10.5281/zenodo.24665331
 
 Please also cite Phase A: Wang, Q., & Zhang, Y. (2026). *Opportunity to learn, socioeconomic status and school ICT in US achievement: From TIMSS 2011 to PISA 2012* (Version 0.1.0) [Computer software and report]. Zenodo. https://doi.org/10.5281/zenodo.24407221
 
