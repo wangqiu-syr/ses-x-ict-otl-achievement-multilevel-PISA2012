@@ -16,6 +16,22 @@ This repository is the replication package for the report, the second phase (Pha
 
 ![Figure 1 of the report. Design and procedure, in the order of the commit record: data, power simulation, frozen plan (not registered), models, pre-specified tests, exploratory and sensitivity analyses, post hoc interpretation.](report/figures/fig1_flowchart.png)
 
+## Study plan and status
+
+| Step | What | Status |
+|---|---|---|
+| Phase A | School-level PLS-SEM of TIMSS 2011 and PISA 2012 (96 models); the signal | Done (see the Phase A repository) |
+| Plan | Hypotheses, measures, models, weights, decision rules and power analysis, frozen at commit `b78a414` before any outcome model was fitted. **Not preregistered**: the frozen plan said it would be, and the authors decided, before any outcome model was fitted, not to (deviations row 0) | Done |
+| Report 1 | Data checks and power simulation | Done |
+| Models | B0–B2, B2-J, sensitivity S1–S12, Mplus–WeMix cross-check | Done |
+| Reports 3 and 4 | Full results and the study report | Done |
+| Release | Public repository and Zenodo release v1.0.0; Zenodo DOI added in v1.0.1; EdArXiv submission | In progress |
+| After posting | EdArXiv DOI added in v1.0.2 | Planned |
+
+**Hypotheses.** H1 (pre-specified, one-sided): ICT resources steepen the within-school SES slope of digital reading. H2 (pre-specified, one-sided, tested only if H1 is supported): the moderation is larger for digital than for print reading. H3 (exploratory): the sign of γ11 depends on the kind of ICT. The bridge estimate γ04 (between schools) is reported, not tested.
+
+**What is and is not claimed.** The test uses the same students, schools and ICT measure whose school-level results prompted it, so it is not an independent replication. The study is not preregistered; everything decided after the results is labelled post hoc or exploratory in the report and in `results/b/deviations.md`. The severity reasoning (Mayo, 2018) used to interpret the null was adopted after the results were known.
+
 ## Figures
 
 | Figure in the report | File | Made by |
@@ -84,7 +100,9 @@ LICENSE-report   CC BY 4.0, for the report text and figures
 
 - **Mplus 9.1** (licence needed) for all outcome models and the power simulation; R calls it with `system2`.
 - **R ≥ 4.3** with `haven`, `lme4` and `testthat`; `WeMix` (4.0.4) for the cross-check. The cloud sessions used R 4.3.3 (haven 2.5.4); the laptop's R version, which drove the Mplus runs, was not recorded. There is no `renv.lock`.
-- Runtime on a laptop with 10+ cores: the power simulation (80 cells × 1,000 replications) takes hours; `b_03` (180 runs) and `b_04` (171 runs plus retries) under an hour each.
+- **Controlled randomness.** The power simulation uses the Mplus Monte Carlo seed 20261121 (`R/b_02_power_mplus.R`). The outcome models, the WeMix cross-check and the lme4 design check (`R/x_g04_design.R`) have no random element; Mplus estimation is deterministic given the data and starting values.
+- **Storage.** The repository is about 25 MB; the PISA extract (`US_PISA_2012_STSCH.sav`) is 16.7 MB.
+- **Runtime** on a laptop with 10+ cores: the power simulation (80 cells × 1,000 replications) takes hours; `b_03` (180 runs) and `b_04` (171 runs plus retries) under an hour each.
 
 ## Description of programs
 
@@ -118,11 +136,40 @@ Run from the repository root, in order. Each script writes its outputs to `resul
 
 Steps 3–6 can be rerun from the committed Mplus outputs with `B02_ONLY=parse`, `B03_ONLY=parse`, `B04_ONLY=parse` and `B05_ONLY=compare`; parse mode for `b_03`/`b_04` needs `data/derived/` from step 2.
 
+## List of tables and programs
+
+| Figure or table in the report | Program | Output file |
+|---|---|---|
+| Figures 1–2 | Graphviz | `report/figures/fig1_flowchart.png`, `fig2_b2_model.png` |
+| Figures 3–5 | `R/b_06_report3.R` | `report/figures/fig3_gamma11_h3.png`, `fig4_sensitivity.png`, `fig5_gamma04.png` |
+| Table 2 (H1) and Table S1 (H3) | `R/b_03_models_mplus.R` | `results/b/b03_pooled.csv` |
+| Table S2 (sensitivity) | `R/b_04_models_more.R` | `results/b/b04_pooled.csv` |
+| Table S3 (all B2 parameters) | `R/b_03_models_mplus.R` | `results/b/b03_pooled.csv` |
+| Section 4.5 design check (M0–M3) | `R/x_g04_design.R` | `results/b/x/g04_design_2026-11-23.csv` |
+| Section 4.6 cross-check | `R/b_05_wemix_crosscheck.R` | `results/b/b05_crosscheck.csv`, `results/b/b05_crosscheck.md` |
+| Section 3.6 power | `R/b_02_power_mplus.R` | `results/b/b_02_power.csv`, `results/b/b_02_power.md` |
+
+[results/README.md](results/README.md) explains the result files.
+
+## Limitations
+
+One country, one cycle, no independent test; not preregistered; one principal's three-item rating of ICT shortages; about half of the digital reading values are imputed by PISA's conditioning model; no replicate weights; an association, not a causal effect. Section 5.5 of the report has the full list.
+
+## Acknowledgements
+
+The data come from the OECD's Programme for International Student Assessment (PISA) 2012. The code and drafts of the report were written with assistance from Claude Code (Anthropic).
+
 ## How to cite
 
 The report: Wang, Q., & Zhang, Y. (2026). *Do school ICT resources bend the within-school socioeconomic gradient? A two-level test with US PISA 2012* [Preprint]. EdArXiv. DOI to be added.
 
 The code and results: Wang, Q., & Zhang, Y. (2026). *Do school ICT resources bend the within-school socioeconomic gradient? A two-level test with US PISA 2012* (Version 1.0.0) [Computer software and report]. Zenodo. DOI to be added.
+
+Please also cite Phase A: Wang, Q., & Zhang, Y. (2026). *Opportunity to learn, socioeconomic status and school ICT in US achievement: From TIMSS 2011 to PISA 2012* (Version 0.1.0) [Computer software and report]. Zenodo. https://doi.org/10.5281/zenodo.24407221
+
+## Questions and issues
+
+Please open a GitHub issue.
 
 ## License
 
