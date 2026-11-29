@@ -1,11 +1,11 @@
 ---
 title: "Do school ICT resources bend the within-school socioeconomic gradient? A two-level test with US PISA 2012"
-subtitle: "EdArXiv preprint, version 1.0.0"
+subtitle: "Preprint"
 author: "Qiu Wang (Syracuse University, ORCID 0000-0003-1635-8050) and Yue Zhang (Google, ORCID 0000-0002-9070-9990)"
 date: "November 2026"
 ---
 
-<!-- Report 4 of Phase B = the EdArXiv preprint, version 1.0.0. Every number is taken from the committed result files
+<!-- Report 4 of Phase B = the EdArXiv preprint. Every number is taken from the committed result files
      (results/b/*.csv; Report 3 = results/b/summary.md); the equivalence test and SE check of section 4.1 (deviation 8)
      are computed from results/b/b03_pooled.csv; the severity values are confidence levels of bounds already reported.
      Wording rule: Phase B is NOT preregistered. The plan was frozen at commit b78a414 (docs/frozen_plan/). -->
@@ -270,7 +270,7 @@ Three next steps follow. First, an independent test on the other PISA 2012 count
 - **Data.** The PISA 2012 data are © OECD and are not redistributed. `data/README.md` gives the source file and its SHA-256, which `R/b_01` checks.
 - **Plan.** The analysis plan (`docs/spec_phase_b.md`, also restated in a secondary-data template, `docs/prereg_osf.md`; not registered, although the frozen plan provided for registration) is frozen at commit `b78a414`. The public repository starts from a fresh history; to check the freeze, `docs/frozen_plan/` holds the plan files as at `b78a414` with their checksums and a git bundle of the history up to the first outcome-model script (28 commits): the freeze `b78a414`, which has no outcome-model script, then the decision not to register (`992bb69`) and the first model script (`0287f16`), with no model output. Git dates are set by the authors and are not an independent timestamp; the date of the Zenodo deposit is the only external timestamp of the plan and code. Deviations: `results/b/deviations.md`.
 - **Reports.** Data checks (`results/b/b_01_data.md`), power simulation (`results/b/b_02_power.md`), full results (`results/b/summary.md`) and this report (`report/report.md`). Measurement error in ICT: `docs/measurement_error_ict.md`. Literature review: `docs/lit_review_multilevel_pisa2012.md`.
-- **Code and outputs.** R scripts (`R/b_01`–`R/b_06`, `R/x_g04_design.R`), Mplus inputs and outputs (`mplus/`), pooled results (`results/b/b03_pooled.csv`, `b04_pooled.csv`), the cross-check (`results/b/b05_crosscheck.csv`) and tests (`tests/`), in the public repository https://github.com/wangqiu-syr/ses-x-ict-otl-achievement-multilevel-PISA2012, release v1.0.0, archived on Zenodo: [DOI TO BE FILLED IN AT DEPOSIT, BEFORE POSTING].
+- **Code and outputs.** R scripts (`R/b_01`–`R/b_06`, `R/x_g04_design.R`), Mplus inputs and outputs (`mplus/`), pooled results (`results/b/b03_pooled.csv`, `b04_pooled.csv`), the cross-check (`results/b/b05_crosscheck.csv`) and tests (`tests/`), in the public repository https://github.com/wangqiu-syr/ses-x-ict-otl-achievement-multilevel-PISA2012, archived on Zenodo; the DOI is given in the repository's README and on the release page.
 - **Software.** Mplus 9.1 for all reported models, run on the authors' laptop and driven from R there; the final data preparation (`R/b_01`) also ran there. The laptop's R, recorded on that machine after the runs (in a later run log on the same day as the last of them), was R 4.5.1 (ucrt); it may not be the exact version used for every run. The WeMix cross-check (WeMix 4.0.4) and the lme4 design check of section 4.5 ran in temporary cloud sessions; their machines no longer exist, and the cloud image's R, read when this report was finalised, is R 4.3.3 (haven 2.5.4), which this report's tests and PDF build also used. The pooling arithmetic does not depend on the R version. There is no `renv.lock` (deviation 9f), so a rerun may differ in the last digits.
 
 ## References
