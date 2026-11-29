@@ -9,7 +9,7 @@ digraph fig1 {
 
   data  [label=<<B>1. Data</B> (no outcome model)<BR/>US PISA 2012: 4,978 students, 162 schools<BR/>H1 sample: 4,460 students, 139 schools; 11 hard data checks passed>];
   power [label=<<B>2. Power simulation</B> (no outcome data)<BR/>minimum detectable γ<SUB>11</SUB> = 0.048 SD (80% power)>];
-  freeze[label=<<B>3. Analysis plan frozen</B>: git commit b78a414, 2026-11-21<BR/>H1, H2, H3 · decision rules · sensitivity analyses<BR/><B>Not registered</B> (decided 2026-11-22, before any model was fitted)>,
+  freeze[label=<<B>3. Analysis plan frozen</B>: git commit b78a414<BR/>H1, H2, H3 · decision rules · sensitivity analyses<BR/><B>Not registered</B> (decided before any model was fitted)>,
          color="#eb6834", fillcolor="#fdf1ec"];
   fit   [label=<<B>4. Models fitted</B> (Mplus, 5 plausible values pooled)<BR/>B0, B1, B2 for 6 outcomes × 2 ICT measures>];
   h1    [label=<<B>5. Pre-specified tests</B><BR/>H1: γ<SUB>11</SUB> &gt; 0, z &gt; 1.96 → not supported<BR/>H2: not tested (fixed sequence)>, color="#eb6834", fillcolor="#fdf1ec"];
