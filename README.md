@@ -99,7 +99,7 @@ LICENSE-report   CC BY 4.0, for the report text and figures
 ## Computational requirements
 
 - **Mplus 9.1** (licence needed) for all outcome models and the power simulation; R calls it with `system2`.
-- **R ≥ 4.3** with `haven`, `lme4` and `testthat`; `WeMix` (4.0.4) for the cross-check. The cloud sessions used R 4.3.3 (haven 2.5.4); the laptop's R version, which drove the Mplus runs, was not recorded. There is no `renv.lock`.
+- **R ≥ 4.3** with `haven`, `lme4` and `testthat`; `WeMix` (4.0.4) for the cross-check. The cloud sessions used R 4.3.3 (haven 2.5.4); the laptop, which drove the Mplus runs, had R 4.5.1 (ucrt), recorded on that machine after the runs. There is no `renv.lock`.
 - **Controlled randomness.** The power simulation uses the Mplus Monte Carlo seed 20261121 (`R/b_02_power_mplus.R`). The outcome models, the WeMix cross-check and the lme4 design check (`R/x_g04_design.R`) have no random element; Mplus estimation is deterministic given the data and starting values.
 - **Storage.** The repository is about 25 MB; the PISA extract (`US_PISA_2012_STSCH.sav`) is 16.7 MB.
 - **Runtime** on a laptop with 10+ cores: the power simulation (80 cells × 1,000 replications) takes hours; `b_03` (180 runs) and `b_04` (171 runs plus retries) under an hour each.
