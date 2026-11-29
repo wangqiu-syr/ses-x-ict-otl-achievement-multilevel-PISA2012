@@ -61,7 +61,7 @@ The analysis plan, confirmed by the authors on 2026-11-21, fixed the hypotheses,
 
 Besides the decision not to register (row 0), ten deviations from the frozen plan are logged with dates and reasons (Appendix C). Six were decided, wholly or in part, after the H1 result was known (3, 4, 7, 8, 9b and 10); all six concern sensitivity, exploratory or post hoc analyses, or how a null is read, and cannot change the H1 decision.
 
-![Figure 1. Design and procedure, in the order of the commit record. The analysis plan was frozen (commit b78a414) before any outcome model was fitted; the plan's registration step was dropped (not registered; Appendix C, row 0). Steps added after the H1 result are marked post hoc or exploratory. Model B2 is shown in Figure 2.](figures/fig1_flowchart.png){width=85%}
+![Figure 1. Design and procedure, in the order of the commit record. The analysis plan was frozen (commit b78a414) before any outcome model was fitted; the plan's registration step was dropped (not registered; Appendix C, row 0). Steps added after the H1 result are marked post hoc or exploratory. Model B2 is shown in Figure 2.](figures/fig1_flowchart.png){width=75%}
 
 ### 3.2 Data
 
@@ -93,7 +93,7 @@ The within-school OTL is itself regressed on SES ($\mathrm{OTL}_{w,ij} = a_w\,\m
 
 γ11 is the hypothesis. γ12 ($\mathrm{SES}_b$ × $\mathrm{SES}_w$) is a control, so that γ11 does not pick up school SES composition: ICT resources and school SES are correlated. The intercept $\beta_{0j}$ depends on $\mathrm{SES}_b$, $\mathrm{OTL}_b$, ICT, the bridge term γ04 ($\mathrm{SES}_b$ × ICT) and the four controls, plus $u_{0j}$; $\mathrm{Cov}(u_{0j}, u_{1j})$ is free. The random slope is always estimated (Heisig & Schaeffer, 2019). H2 uses **B2-J**, a joint two-level model of print and digital reading in which each outcome has its own random intercept and slope, the random effects and residuals of the two outcomes are correlated, and Δ is a defined parameter.
 
-![Figure 2. Model B2 in Mplus diagram conventions, with its syntax. Within level: $\mathrm{SES}_w$ predicts $\mathrm{OTL}_w$ ($a_w$), and both predict achievement; the SES slope s is random. Between level: s is regressed on ICT (γ11, H1) and school-mean SES (γ12); the intercept on school-mean SES, OTL, ICT, the bridge product and the controls. B2 has no school-level SES → OTL path; S3 and S3-ref add it.](figures/fig2_b2_model.png){width=72%}
+![Figure 2. Model B2 in Mplus diagram conventions, with its syntax. Within level: $\mathrm{SES}_w$ predicts $\mathrm{OTL}_w$ ($a_w$), and both predict achievement; the SES slope s is random. Between level: s is regressed on ICT (γ11, H1) and school-mean SES (γ12); the intercept on school-mean SES, OTL, ICT, the bridge product and the controls. B2 has no school-level SES → OTL path; S3 and S3-ref add it.](figures/fig2_b2_model.png)
 
 ### 3.5 Weights, estimation and pooling
 

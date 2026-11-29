@@ -2,9 +2,9 @@
 // The full flowchart is docs/figures/phase_b_flowchart.dot. Render from the repository root:
 //   dot -Tpng -Gdpi=220 docs/figures/report_fig1_flowchart.dot -o report/figures/fig1_flowchart.png
 digraph fig1 {
-  graph [rankdir=TB, fontname="Helvetica", fontsize=20, bgcolor="white", nodesep=0.3, ranksep=0.32, pad=0.2];
-  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=19, color="#2a78d6",
-         fillcolor="#eef4fc", margin="0.18,0.10", width=7.4];
+  graph [rankdir=TB, fontname="Helvetica", fontsize=14, bgcolor="white", nodesep=0.3, ranksep=0.32, pad=0.2];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=13, color="#2a78d6",
+         fillcolor="#eef4fc", margin="0.18,0.10", width=6.2];
   edge  [color="#52514e", arrowsize=0.8, penwidth=1.2];
 
   data  [label=<<B>1. Data</B> (no outcome model)<BR/>US PISA 2012: 4,978 students, 162 schools<BR/>H1 sample: 4,460 students, 139 schools; 11 hard data checks passed>];

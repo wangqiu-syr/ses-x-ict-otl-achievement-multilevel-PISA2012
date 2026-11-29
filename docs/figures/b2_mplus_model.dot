@@ -4,10 +4,10 @@
 //   dot -Tpng -Gdpi=200 docs/figures/b2_mplus_model.dot -o docs/figures/b2_mplus_model.png
 //   dot -Tsvg           docs/figures/b2_mplus_model.dot -o docs/figures/b2_mplus_model.svg
 digraph b2 {
-  graph [rankdir=TB, fontname="Inter", fontsize=11, bgcolor="#fcfcfb", nodesep=0.45, ranksep=0.55,
+  graph [rankdir=TB, fontname="Inter", fontsize=14, bgcolor="#fcfcfb", nodesep=0.45, ranksep=0.55,
          pad=0.3, newrank=true, compound=true, labeljust=l];
-  node  [fontname="Inter", fontsize=10, color="#2a78d6", fillcolor="#eef4fc", style="filled", penwidth=1.1];
-  edge  [color="#52514e", arrowsize=0.7, penwidth=1.0, fontname="Inter", fontsize=9, fontcolor="#52514e"];
+  node  [fontname="Inter", fontsize=14, color="#2a78d6", fillcolor="#eef4fc", style="filled", penwidth=1.1];
+  edge  [color="#52514e", arrowsize=0.7, penwidth=1.0, fontname="Inter", fontsize=12, fontcolor="#52514e"];
 
   title [shape=plain, style="", label=<<B>Model B2 in Mplus terms</B>: <FONT COLOR="#52514e">squares = observed variables, circles = latent (random) effects</FONT>>];
 
@@ -60,7 +60,7 @@ digraph b2 {
   sb  -> dot [style=dashed, color="#eb6834", arrowhead=none, constraint=false, xlabel=<<FONT COLOR="#eb6834">same s, varies<BR/>across schools</FONT>>];
 
   // ---------------------------------------------------------------- Mplus syntax
-  syntax [shape=note, fillcolor="#ffffff", color="#52514e", fontname="DejaVu Sans Mono", fontsize=9,
+  syntax [shape=note, fillcolor="#ffffff", color="#52514e", fontname="DejaVu Sans Mono", fontsize=12,
           label=<<B>Mplus MODEL command</B> (one PV, ICT resources)<BR ALIGN="LEFT"/><BR ALIGN="LEFT"/>%WITHIN%<BR ALIGN="LEFT"/>  s | y ON sesw;     ! random slope s<BR ALIGN="LEFT"/>  y ON otlw;<BR ALIGN="LEFT"/>  otlw ON sesw;      ! OTL into the model (FIML)<BR ALIGN="LEFT"/>%BETWEEN%<BR ALIGN="LEFT"/>  y ON sesb otlb ict priv tcsh disc coga sesbxict;<BR ALIGN="LEFT"/>  s ON ict (g11)     ! H1: g11 &gt; 0<BR ALIGN="LEFT"/>       sesb (g12);<BR ALIGN="LEFT"/>  y WITH s;          ! tau01<BR ALIGN="LEFT"/><BR ALIGN="LEFT"/><FONT COLOR="#52514e">ANALYSIS: TYPE = TWOLEVEL RANDOM; ESTIMATOR = MLR;</FONT><BR ALIGN="LEFT"/><FONT COLOR="#52514e">WEIGHT = w1; BWEIGHT = w2; (scaled in R)</FONT><BR ALIGN="LEFT"/>>];
 
   title -> ctl [style=invis];
