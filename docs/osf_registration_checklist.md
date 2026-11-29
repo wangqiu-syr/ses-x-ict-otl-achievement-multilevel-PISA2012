@@ -60,5 +60,5 @@ In a from-scratch registration, documents are attached in the draft itself as yo
 
 ## 4. After submitting
 - [ ] Wait for approval by the project's admins, if several.
-- [ ] Copy the registration's URL and DOI into the chat. Code records them in `docs/prereg_osf.md`, the README and the handoff.
-- [ ] Only then may models be fitted (`CLAUDE.md`): rerun `R/b_01` on the laptop, then B0 (`R/b_03`).
+- [ ] Copy the registration's URL and DOI into the chat. They are then recorded in `docs/prereg_osf.md` and the README.
+- [ ] Only then may models be fitted (the plan's rule at the time): rerun `R/b_01` on the laptop, then B0 (`R/b_03`).
