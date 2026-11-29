@@ -8,12 +8,13 @@ This repository is the replication package for the report, the second phase (Pha
 
 ## Key findings
 
-- **H1 not supported.** The cross-level interaction school ICT resources × student SES on digital reading is γ11 = −0.50 PISA points (SE 1.44; one-sided p = .64). Its 95% CI (−0.038 to 0.026 SD) excludes the minimum detectable effect (0.048 SD).
-- **Bounded null.** A post hoc equivalence test places γ11 within ±25% of the within-school SES slope (p = .007; deviation 8).
-- **Nothing elsewhere.** All 12 γ11 (6 outcomes × 2 ICT measures) are null, and so are 14 sensitivity runs: other SES and OTL measures, complete cases, computer-test takers only, other weights, extra controls, and a latent ICT factor that corrects for measurement error. Mplus and WeMix agree.
-- **Phase A's school-level signal does not reflect a within-school moderation.**
+- **H1 not supported.** The pre-specified cross-level interaction, school ICT resources × student SES on digital reading, is γ11 = −0.50 PISA points (SE 1.44; 95% CI −3.35 to 2.35; one-sided p = .64).
+- **A bounded null (post hoc).** The 95% CI excludes the minimum detectable effect (4.3 points, 0.048 SD), and γ11 is statistically equivalent to zero at bounds of ±17.6% of the within-school SES slope or wider (at an illustrative ±25%, p = .007; deviation 8).
+- **Robust across specifications.** All 12 γ11 estimates (6 outcomes × 2 ICT measures) are null, and so are 14 sensitivity runs: other SES and OTL measures, complete cases, other weights, extra controls, a latent ICT factor that corrects for measurement error, and the computer-test takers only (the same null, with a weaker bound). Mplus and WeMix agree.
+- **The SES slope barely varies between schools,** which leaves little for any school resource to explain.
+- **Phase A's school-level signal is not mirrored by a within-school moderation;** between schools, the weighted estimate is too imprecise to settle the question.
 
-![SES × ICT moderation: γ11 for six outcomes and two ICT measures, with 95% CIs](report/figures/fig3_gamma11_h3.png)
+![Figure 1 of the report. Design and procedure, in the order of the commit record: data, power simulation, frozen plan (not registered), models, pre-specified tests, exploratory and sensitivity analyses, post hoc interpretation.](report/figures/fig1_flowchart.png)
 
 ## Products
 
@@ -21,9 +22,9 @@ This repository is the replication package for the report, the second phase (Pha
 |---|---|---|
 | Report 1 | Data checks (D0–D7) and power simulation (minimum detectable effects) | [results/b/b_01_data.md](results/b/b_01_data.md), [results/b/b_02_power.md](results/b/b_02_power.md) |
 | Report 2 | Analysis plan, frozen at commit `b78a414` before any outcome model was fitted; **not preregistered** | [docs/prereg_osf.md](docs/prereg_osf.md) (spec: [docs/spec_phase_b.md](docs/spec_phase_b.md)); check the freeze: [docs/frozen_plan/](docs/frozen_plan/README.md) |
-| Report 3 | Full results: confirmatory H1 and H2, exploratory H3, sensitivity, γ04, cross-check | [results/b/summary.md](results/b/summary.md) |
+| Report 3 | Full results: pre-specified H1 and H2, exploratory H3, sensitivity, γ04, cross-check | [results/b/summary.md](results/b/summary.md) |
 | Report 4 | **The study report (the EdArXiv preprint)** | [report/report.md](report/report.md), [report/report.pdf](report/report.pdf) |
-| Deviations | Nine logged deviations from the frozen plan, with dates and reasons | [results/b/deviations.md](results/b/deviations.md) |
+| Deviations | The decision not to register (row 0) and ten deviations from the frozen plan, with dates and reasons | [results/b/deviations.md](results/b/deviations.md) |
 
 ## Repository layout
 
@@ -35,7 +36,7 @@ report/          Report 4, the study (the preprint)
   figures/         Figures 1–5
   pdf/             build.sh and print.js (the PDF build)
 docs/            spec (docs/spec_phase_b.md), frozen plan (Report 2), outline, literature review, notes; figures/
-  frozen_plan/     the plan files as at commit b78a414, checksums, and a git bundle of the history to that commit
+  frozen_plan/     the plan files as at commit b78a414, checksums, and a git bundle of the history up to the first outcome-model script
 R/               scripts b_01 … b_06 (Phase B, in order), b_measures.R (Phase A's measures), x_* (exploratory checks); see R/README.md
 mplus/           Mplus inputs (.inp) and outputs (.out), by step
 results/b/       Reports 1 and 3, result files (estimates, pooled results, convergence, cross-check), figures, x/ (exploratory checks)
@@ -56,7 +57,7 @@ LICENSE-report   CC BY 4.0, for the report text and figures
 ## Computational requirements
 
 - **Mplus 9.1** (licence needed) for all outcome models and the power simulation; R calls it with `system2`.
-- **R ≥ 4.3** with `haven` and `testthat`; `WeMix` (4.0.4) for the cross-check. Package versions are listed here; there is no `renv.lock`.
+- **R ≥ 4.3** with `haven`, `lme4` and `testthat`; `WeMix` (4.0.4) for the cross-check. The cloud sessions used R 4.3.3 (haven 2.5.4); the laptop's R version, which drove the Mplus runs, was not recorded. There is no `renv.lock`.
 - Runtime on a laptop with 10+ cores: the power simulation (80 cells × 1,000 replications) takes hours; `b_03` (180 runs) and `b_04` (171 runs plus retries) under an hour each.
 
 ## Instructions to replicators
