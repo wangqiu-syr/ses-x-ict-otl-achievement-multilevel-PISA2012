@@ -38,6 +38,6 @@ test_that("Report 3 fills S3 once its runs pass E1", {
   txt <- readLines(file.path(d, "summary.md"), encoding = "UTF-8")
   expect_true(r$s3_done)
   expect_false(any(grepl("S3 pending", txt, fixed = TRUE)))
-  expect_true(any(grepl("^\\| S3 latent ICT factor \\(option C\\) \\| -0.61 \\|", txt)))
+  expect_true(any(grepl("^\\| S3 latent ICT factor \\(option 3\\) \\| -0.61 \\|", txt)))
   expect_true(any(grepl("S3 vs S3-ref", txt, fixed = TRUE)))
 })

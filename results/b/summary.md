@@ -57,7 +57,7 @@ Sign pattern (counts at two decimals, not tested; spec section 7): resources 6 o
 | B2 (primary) | -0.50 | 1.44 | 105 | 0.728 |
 | S1 ESCS instead of SES | 0.38 | 1.65 | 32 | 0.819 |
 | S2 complete cases | -2.55 | 1.97 | 79 | 0.201 |
-| S3 latent ICT factor (option C) | -0.94 | 1.57 | 116 | 0.550 |
+| S3 latent ICT factor (option 3) | -0.94 | 1.57 | 116 | 0.550 |
 | S3-ref observed ICT (B2 + paths) | -0.50 | 1.44 | 105 | 0.729 |
 | S4a OTL = OTL_PT | -1.38 | 1.49 | 110 | 0.358 |
 | S4b OTL = EXPUREM | -1.08 | 1.50 | 100 | 0.475 |

@@ -43,7 +43,7 @@ b06_g04_sets <- function(est4, samples) {
 b06_labels <- c(s2 = "S2 complete cases", s4 = "S4 other OTL measure", s5 = "S5 no OTL", s6 = "S6 no γ12 control",
                 s7 = "S7 computer-test takers only", s8 = "S8 school weights only", s9 = "S9 unweighted",
                 s10 = "S10 net of print reading", s11 = "S11 controls also moderate the slope", s12 = "S12 extra controls",
-                s3 = "S3 latent ICT factor (option C)", s3r = "S3-ref observed ICT (B2 + paths)")
+                s3 = "S3 latent ICT factor (option 3)", s3r = "S3-ref observed ICT (B2 + paths)")
 
 # S4 variants: S4a OTL_PT, S4b EXPUREM, S4c EXAPPLM (group suffixes optl, exp, exa), as in Report 4
 b06_s4_label <- function(g) { v <- sub(".*_res_", "", g)
@@ -64,18 +64,18 @@ b06_s3_text <- function(p4) {
 
 # ---- figures (base R) ---------------------------------------------------------------------------------
 b06_forest <- function(path, lab, est, lo, hi, band = NULL, xlab, mark = integer(0), main = "") {
-  grDevices::png(path, width = 1800, height = 300 + 110 * length(est), res = 220, type = "cairo")
+  grDevices::png(path, width = 2100, height = 300 + 105 * length(est), res = 220, type = "cairo")
   on.exit(grDevices::dev.off())
-  graphics::par(mar = c(4.2, 17, 2.2, 1.2))
+  graphics::par(mar = c(4.2, 18, 2.2, 1.2), cex.lab = 0.85, cex.axis = 0.85)
   n <- length(est); y <- rev(seq_len(n)); ok <- !is.na(est)
   xr <- range(c(lo, hi, band, 0), na.rm = TRUE); xr <- xr + c(-1, 1) * 0.05 * diff(xr)
-  graphics::plot(NA, xlim = xr, ylim = c(0.5, n + 0.5), yaxt = "n", xlab = xlab, ylab = "", main = main, cex.main = 0.95)
+  graphics::plot(NA, xlim = xr, ylim = c(0.5, n + 0.5), yaxt = "n", xlab = xlab, ylab = "", main = main, cex.main = 0.85, font.main = 1)
   if (!is.null(band)) graphics::rect(band[1], 0, band[2], n + 1, col = grDevices::adjustcolor("grey70", 0.35), border = NA)
   graphics::abline(v = 0, lty = 2, col = "grey40")
-  graphics::segments(lo[ok], y[ok], hi[ok], y[ok], lwd = 2, col = "#2b5c8a")
-  graphics::points(est[ok], y[ok], pch = ifelse(seq_len(n)[ok] %in% mark, 18, 16), cex = ifelse(seq_len(n)[ok] %in% mark, 1.8, 1.1), col = "#2b5c8a")
+  graphics::segments(lo[ok], y[ok], hi[ok], y[ok], lwd = 1.3, col = "#2b5c8a")
+  graphics::points(est[ok], y[ok], pch = ifelse(seq_len(n)[ok] %in% mark, 18, 16), cex = ifelse(seq_len(n)[ok] %in% mark, 1.4, 0.85), col = "#2b5c8a")
   if (any(!ok)) graphics::text(mean(xr), y[!ok], "pending (laptop run)", cex = 0.75, col = "grey40")
-  graphics::axis(2, at = y, labels = lab, las = 1, cex.axis = 0.75, tick = FALSE)
+  graphics::axis(2, at = y, labels = lab, las = 1, cex.axis = 0.9, tick = FALSE)
 }
 
 # ---- report ---------------------------------------------------------------------------------------------
