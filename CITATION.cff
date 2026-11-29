@@ -7,7 +7,7 @@ date-released: "2026-11-28"
 # Zenodo reads a single license string. The code is MIT (LICENSE); the report text and
 # figures are CC BY 4.0 (LICENSE-report).
 license: MIT
-repository-code: "https://github.com/wangqiu-syr/ses-otl-achievement-multilevel-PISA2012"
+repository-code: "https://github.com/wangqiu-syr/ses-x-ict-otl-achievement-multilevel-PISA2012"
 keywords:
   - socioeconomic status
   - ICT
