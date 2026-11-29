@@ -5,6 +5,7 @@ test_that("relative links in the READMEs and docs resolve to files", {
              list.files(file.path(root, c("docs", "results", "from_code")), pattern = "\\.md$",
                         recursive = TRUE, full.names = TRUE))
   files <- files[!grepl("docs/frozen_plan/", files, fixed = TRUE)]   # byte-identical copies of b78a414; their relative links are historical
+  files <- files[!grepl("from_code/cowork_", files, fixed = TRUE)]   # incoming review notes; their draft text links relative to the repository root
   broken <- character(0)
   for (f in files[file.exists(files)]) {
     txt   <- readLines(f, encoding = "UTF-8", warn = FALSE)

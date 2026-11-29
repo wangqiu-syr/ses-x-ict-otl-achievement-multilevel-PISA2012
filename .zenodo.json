@@ -7,7 +7,7 @@
     {"name": "Zhang, Yue", "affiliation": "Google", "orcid": "0000-0002-9070-9990"}
   ],
   "license": "cc-by-4.0",
-  "keywords": ["socioeconomic status", "ICT", "cross-level interaction", "multilevel model", "severe test", "PISA 2012", "digital reading", "opportunity to learn"],
+  "keywords": ["socioeconomic status", "ICT", "cross-level interaction", "multilevel model", "PISA 2012", "digital reading", "opportunity to learn"],
   "related_identifiers": [
     {"identifier": "10.35542/osf.io/xsv5g_v1", "relation": "continues", "scheme": "doi", "resource_type": "publication-preprint"},
     {"identifier": "10.5281/zenodo.24407221", "relation": "continues", "scheme": "doi", "resource_type": "software"}

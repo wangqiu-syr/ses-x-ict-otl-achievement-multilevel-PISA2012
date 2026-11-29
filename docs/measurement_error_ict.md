@@ -1,6 +1,6 @@
 # Measurement error in the PISA 2012 ICT resources measure: why, how it was corrected, and what it changed
 
-Phase B, sensitivity analysis S3 (deviation 3). Written 2026-11-24, after the S3 runs on the laptop (`mplus/b4/s3_*`, `s3r_*`; pooled in `results/b/b04_pooled.csv`). Background: `from_code/s3_math_2026-11-23.md`, `from_code/s3_bridge_ABC_2026-11-23.md`. Plan frozen at commit `b78a414`; not preregistered.
+Phase B, sensitivity analysis S3 (deviation 3). Written 2026-11-24, after the S3 runs on the laptop (`mplus/b4/s3_*`, `s3r_*`; pooled in `results/b/b04_pooled.csv`). Background: internal working notes (not in the replication package). Plan frozen at commit `b78a414`; not preregistered.
 
 ## 1. Why the ICT measure carries measurement error
 
@@ -57,7 +57,7 @@ $$\gamma^{\text{obs}} \approx \rho_{x\mid z}\,\gamma,\qquad \rho_{x\mid z} = \fr
 
 where $R^2_{x\cdot z}$ is the share of ICT's variance explained by the other predictors. The factor model removes the error variance $\sum\theta_k$ from the predictor, which undoes the shrinkage. Because the uncertainty about η is carried into the model, the SE grows too: to a first approximation estimate and SE are both divided by $\rho_{x\mid z}$, so *z* barely changes. The correction answers "how large would γ11 be without random error in ICT", not "would H1 become significant".
 
-**Values before the run** (139 schools; `from_code/s3_bridge_ABC_2026-11-23.md`): weighted loadings .52, .61, .68 (standardized), residual variances .54, .13, .20 (no Heywood case), **ω = .79**; r(ICTR, SESB) = .07; $\rho_{x\mid z}$ = .79 in the slope equation and .74 against all intercept predictors. Expected S3 γ11 ≈ −0.50 / .79 ≈ −0.64 (SE ≈ 1.8). For the product term (option B), reliability $(\rho_X\rho_Z + r^2)/(1+r^2)$ = .72 (Bohrnstedt & Marwell, 1978).
+**Values before the run** (139 schools; from an internal working note (not in the replication package)): weighted loadings .52, .61, .68 (standardized), residual variances .54, .13, .20 (no Heywood case), **ω = .79**; r(ICTR, SESB) = .07; $\rho_{x\mid z}$ = .79 in the slope equation and .74 against all intercept predictors. Expected S3 γ11 ≈ −0.50 / .79 ≈ −0.64 (SE ≈ 1.8). For the product term (option B), reliability $(\rho_X\rho_Z + r^2)/(1+r^2)$ = .72 (Bohrnstedt & Marwell, 1978).
 
 **What is corrected, and at which level.**
 
@@ -67,7 +67,7 @@ where $R^2_{x\cdot z}$ is the share of ICT's variance explained by the other pre
 | ICT resources | 2 | validity: perceived "hindrance" vs actual provision | No (no second source in PISA 2012; RATCMP15 was dropped in Phase A) |
 | Achievement | 1 (student) | test measurement error | Yes, by design: 5 plausible values, Rubin pooling (all models) |
 | SES composite | 1 | error in books, HISCED, HOMEPOS | No (S1 swaps in ESCS; SES is not modelled as latent) |
-| School-mean SES, OTL (SESB, OTLB) | 2 | sampling error of a mean of ~32 students | No; reliability of SESB ≈ .91 (ICC .25, n̄ 32). Latent centring (Lüdtke et al., 2008) would need the Bayes estimator under a random slope (rejected option 3, `from_code/s3_options_2026-11-23.md`) |
+| School-mean SES, OTL (SESB, OTLB) | 2 | sampling error of a mean of ~32 students | No; reliability of SESB ≈ .91 (ICC .25, n̄ 32). Latent centring (Lüdtke et al., 2008) would need the Bayes estimator under a random slope (rejected; see deviation 3) |
 
 So S3 corrects one specific error: random error in the school-level moderator.
 

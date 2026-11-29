@@ -1,6 +1,6 @@
 // Bridge choice C. S3 option 1 (chosen 2026-11-23; spec 3.6 fallback a): B2 with ICT resources as a between-level factor
 // eta measured by the 3 shortage items (SC14Q07-09, reversed); observed school means as in B2.
-// Math: from_code/s3_math_2026-11-23.md. Not yet run.
+// Exploratory sketch of an S3 option (deviation 3); the derivation is in an internal working note.
 // Render from the repository root:
 //   dot -Tpng -Gdpi=200 docs/figures/s3_opt1C_mplus.dot -o docs/figures/s3_opt1C_mplus.png
 //   dot -Tsvg           docs/figures/s3_opt1C_mplus.dot -o docs/figures/s3_opt1C_mplus.svg

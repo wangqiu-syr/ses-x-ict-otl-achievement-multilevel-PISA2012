@@ -6,8 +6,8 @@ Spec `docs/spec_phase_b.md`, section 11, C1. Done on 2026-11-21, in part: the Te
 **Confirmed on the file (2026-11-21, `R/b_01`, check D6, `results/b/b_01_data.md`):** `FORMID` is present for 2,572 students, and the 2,406 students without it have PVs for digital reading, computer-based mathematics and problem solving.
 
 **Yes, for about half the US students.** This follows from two data checks made in Phase A on `US_PISA_2012_STSCH.sav`:
-1. **Every student has digital reading scores:** the PVs for digital reading (`CREA`), computer-based mathematics (`CMAT`) and problem solving (`CPRO`) are present for all 4,978 students in the 162 schools (Phase A handoff, session 4, part 2, 2026-11-19).
-2. **About half have a computer test form:** `FORMID` is non-missing for only 2,572 of the 4,978 (Phase A brief `from_code/phase_b_brief.md`, branch `claude/bold-gates-y7az9v`).
+1. **Every student has digital reading scores:** the PVs for digital reading (`CREA`), computer-based mathematics (`CMAT`) and problem solving (`CPRO`) are present for all 4,978 students in the 162 schools (found in Phase A's data checks, 2026-11-19).
+2. **About half have a computer test form:** `FORMID` is non-missing for only 2,572 of the 4,978 (from Phase A's notes on the data).
    - In OECD's codebook for the computer-based item file, `FORMID` is the "CBA Form ID" (form numbers such as 31, 32, 33). This was read from a search snippet, not from the codebook itself.
 
 So about 2,406 students have digital reading PVs without having taken a computer-based form. Their PVs can only come from PISA's population (conditioning) model.

@@ -10,11 +10,23 @@ This repository is the replication package for the report, the second phase (Pha
 
 - **H1 not supported.** The pre-specified cross-level interaction, school ICT resources × student SES on digital reading, is γ11 = −0.50 PISA points (SE 1.44; 95% CI −3.35 to 2.35; one-sided p = .64).
 - **A bounded null (post hoc).** The 95% CI excludes the minimum detectable effect (4.3 points, 0.048 SD), and γ11 is statistically equivalent to zero at bounds of ±17.6% of the within-school SES slope or wider (at an illustrative ±25%, p = .007; deviation 8).
-- **Robust across specifications.** All 12 γ11 estimates (6 outcomes × 2 ICT measures) are null, and so are 14 sensitivity runs: other SES and OTL measures, complete cases, other weights, extra controls, a latent ICT factor that corrects for measurement error, and the computer-test takers only (the same null, with a weaker bound). Mplus and WeMix agree.
+- **Robust across specifications.** All 12 γ11 estimates (6 outcomes × 2 ICT measures) are null, and so are 14 sensitivity runs: other SES and OTL measures, complete cases, other weights, extra controls, a latent ICT factor that corrects for measurement error, and the computer-test takers only (the same null, with a weaker bound). Mplus and WeMix give the same γ11 verdict in every run; two variance components fall outside the preset tolerances (deviation 6).
 - **The SES slope barely varies between schools,** which leaves little for any school resource to explain.
 - **Phase A's school-level signal is not mirrored by a within-school moderation;** between schools, the weighted estimate is too imprecise to settle the question.
 
 ![Figure 1 of the report. Design and procedure, in the order of the commit record: data, power simulation, frozen plan (not registered), models, pre-specified tests, exploratory and sensitivity analyses, post hoc interpretation.](report/figures/fig1_flowchart.png)
+
+## Figures
+
+| Figure in the report | File | Made by |
+|---|---|---|
+| 1. Design and procedure | `report/figures/fig1_flowchart.png` | Graphviz, from `docs/figures/report_fig1_flowchart.dot` |
+| 2. Model B2 in Mplus terms | `report/figures/fig2_b2_model.png` | Graphviz, from `docs/figures/b2_mplus_model.dot` |
+| 3. γ11, six outcomes × two ICT measures | `report/figures/fig3_gamma11_h3.png` | `R/b_06_report3.R` |
+| 4. γ11 in the sensitivity runs | `report/figures/fig4_sensitivity.png` | `R/b_06_report3.R` |
+| 5. Between-school γ04, weighted and unweighted | `report/figures/fig5_gamma04.png` | `R/b_06_report3.R` |
+
+`results/b/figures/` holds the same three R figures under Report 3's numbering (`fig1_gamma11_h3.png`, `fig2_sensitivity.png`, `fig3_gamma04.png` = report Figures 3, 4, 5).
 
 ## Products
 
@@ -25,6 +37,10 @@ This repository is the replication package for the report, the second phase (Pha
 | Report 3 | Full results: pre-specified H1 and H2, exploratory H3, sensitivity, γ04, cross-check | [results/b/summary.md](results/b/summary.md) |
 | Report 4 | **The study report (the EdArXiv preprint)** | [report/report.md](report/report.md), [report/report.pdf](report/report.pdf) |
 | Deviations | The decision not to register (row 0) and ten deviations from the frozen plan, with dates and reasons | [results/b/deviations.md](results/b/deviations.md) |
+
+## Check the freeze
+
+The plan was frozen in a git commit controlled by the authors, which is weaker evidence of timing than a registry timestamp. To check it, `docs/frozen_plan/` holds the plan files as at commit `b78a414` with their checksums, and a git bundle of the history up to the first outcome-model script, in which no outcome model has been run yet; [docs/frozen_plan/README.md](docs/frozen_plan/README.md) gives the commands. The date of the Zenodo deposit is the only external timestamp of the plan and code.
 
 ## Repository layout
 
@@ -48,17 +64,43 @@ LICENSE          MIT, for the code
 LICENSE-report   CC BY 4.0, for the report text and figures
 ```
 
-## Data availability
+## Data availability and provenance statements
 
-- The PISA 2012 data are © OECD, public, and used under the OECD's terms. They are **not** redistributed here and are not covered by this repository's licences.
-- [data/README.md](data/README.md) says how to obtain and rebuild the US extract (4,978 students, 162 schools) and gives its SHA-256, which `R/b_01` checks.
-- No student-level records are committed: `data/`, `*.sav` and Mplus `.dat` files are gitignored. Committed files hold school sizes, estimates and summaries only.
+**Statement about rights.** The authors have legitimate access to and permission to use the data used in this report. The data are not redistributed here: the PISA files are public, and [data/README.md](data/README.md) says how to obtain them.
+
+**License for data.** The PISA 2012 data are © OECD, public, and used under the OECD's terms. They are not covered by this repository's licences.
+
+**Summary of availability.** All data are publicly available. No student-level records are committed: `data/`, `*.sav` and Mplus `.dat` files are gitignored. Committed files hold school sizes, estimates and summaries only.
+
+**Data source.** PISA 2012, United States (OECD, 2014): the student questionnaire file merged with the school questionnaire file, 4,978 students in 162 schools. The ICT resources sample used for H1 and H2 has 4,460 students in 139 schools; the ICT use sample has 146 schools. [data/README.md](data/README.md) says how to rebuild the extract and gives its SHA-256, which `R/b_01` checks (also recorded in `results/b/data_manifest.csv`).
+
+| Data file | Source | Provided |
+|---|---|---|
+| `data/raw/pisa2012/user_sav/US_PISA_2012_STSCH.sav` | OECD PISA 2012, US extract (4,978 students, 162 schools) | No; see data/README.md |
+| `data/derived/` (analysis files) | `R/b_01_prepare_pisa2012.R` | No; rebuilt by step 2 below |
+| `results/b/*.csv`, `mplus/` inputs and outputs | the scripts below | Yes |
 
 ## Computational requirements
 
 - **Mplus 9.1** (licence needed) for all outcome models and the power simulation; R calls it with `system2`.
 - **R ≥ 4.3** with `haven`, `lme4` and `testthat`; `WeMix` (4.0.4) for the cross-check. The cloud sessions used R 4.3.3 (haven 2.5.4); the laptop's R version, which drove the Mplus runs, was not recorded. There is no `renv.lock`.
 - Runtime on a laptop with 10+ cores: the power simulation (80 cells × 1,000 replications) takes hours; `b_03` (180 runs) and `b_04` (171 runs plus retries) under an hour each.
+
+## Description of programs
+
+| Program | What it does |
+|---|---|
+| `R/b_01_prepare_pisa2012.R` | Builds the analysis files; data checks D0–D7 (Report 1a) |
+| `R/b_02_power_mplus.R` | Power simulation (Report 1b) |
+| `R/b_03_models_mplus.R` | B0, B1, B2 for H1 and H3, with retries for runs that fail check E1 |
+| `R/b_04_models_more.R` | B2-J (H2), sensitivity S1–S12, S3 and S3-ref, complete-case runs |
+| `R/b_05_wemix_crosscheck.R` | WeMix fits and the Mplus–WeMix comparison |
+| `R/b_06_report3.R` | Report 3 and its figures (report Figures 3–5) |
+| `R/b_measures.R` | Measures, built as in Phase A |
+| `R/x_g04_design.R` | Exploratory: the γ04 design check (models M0–M3, section 4.5) |
+| `R/x_s3_*.R` | Exploratory: the S3 option comparisons |
+| `R/b_prereg_paste.R` | Not used (the study was not registered); kept for the record |
+| `report/pdf/build.sh` | Builds `report/report.pdf` from `report/report.md` |
 
 ## Instructions to replicators
 
