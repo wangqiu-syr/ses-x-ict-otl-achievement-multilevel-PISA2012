@@ -1,6 +1,6 @@
 # Report 3: results (Phase B)
 
-Built by `R/b_06_report3.R` on 2026-11-28 from the committed result files. The analysis plan (Report 2, `docs/prereg_osf.md`; spec `docs/spec_phase_b.md`) was frozen at commit `b78a414` before any model was fitted. **Phase B is not preregistered.** Changes since the freeze: 10 logged entries (row 0, the decision not to register, and the deviations), `results/b/deviations.md`.
+Built by `R/b_06_report3.R` on 2026-11-29 from the committed result files. The analysis plan (Report 2, `docs/prereg_osf.md`; spec `docs/spec_phase_b.md`) was frozen at commit `b78a414` before any model was fitted. **Phase B is not preregistered.** Changes since the freeze: 11 logged entries (row 0, the decision not to register, and the deviations), `results/b/deviations.md`.
 
 ## How to read this report
 

@@ -14,10 +14,10 @@ digraph fig1 {
   fit   [label=<<B>4. Models fitted</B> (Mplus, 5 plausible values pooled)<BR/>B0, B1, B2 for 6 outcomes × 2 ICT measures>];
   h1    [label=<<B>5. Pre-specified tests</B><BR/>H1: γ<SUB>11</SUB> &gt; 0, z &gt; 1.96 → not supported<BR/>H2: not tested (fixed sequence)>, color="#eb6834", fillcolor="#fdf1ec"];
   expl  [label=<<B>6. Exploratory and sensitivity analyses</B><BR/>H3 (12 cells) · 14 sensitivity runs · Mplus–WeMix cross-check<BR/>S3 and S10 specified after the H1 result (deviations 3, 4)>];
-  post  [label=<<B>7. Post hoc, after the results</B><BR/>γ<SUB>04</SUB> weighted vs unweighted (deviation 7)<BR/>equivalence test, 10% SE check (deviation 8)<BR/>null read against the minimum detectable effect (9b) · severity framing>,
+  post  [label=<<B>7. Post hoc, after the results</B><BR/>γ<SUB>04</SUB> weighted vs unweighted (deviation 7)<BR/>equivalence test, 10% SE check (deviation 8)<BR/>null read against the minimum detectable effect (9b) · severity framing<BR/>S7 bound on its own slope · weight-informativeness test (deviation 10)>,
          color="#7a7974", fillcolor="#f3f2ef"];
   log   [shape=note, fillcolor="white", color="#52514e",
-         label=<Every change since the freeze: results/b/deviations.md (rows 0–9)>];
+         label=<Every change since the freeze: results/b/deviations.md (rows 0–10)>];
 
   data -> power -> freeze -> fit -> h1 -> expl -> post -> log;
 }
