@@ -1,6 +1,6 @@
 # The frozen analysis plan (commit b78a414)
 
-Phase B's analysis plan was frozen in the git commit `b78a414` (author and commit date 2026-11-21 22:50:54 UTC), before any outcome model was fitted. It was **not preregistered**. This public repository starts from a fresh history, so the commit is not in its log. This folder lets a reader check the freeze.
+Phase B's analysis plan was frozen in the git commit `b78a414` (author and commit date 2026-11-21 22:50:54 UTC), before any outcome model was fitted. It was **not preregistered**. The public repository's git log starts fresh, so the commit is not in that log. This folder lets a reader check the freeze: its git bundle holds the first 28 commits of the authors' working history, up to the first outcome-model script (`0287f16`), including `b78a414`.
 
 ## Files
 
@@ -23,4 +23,4 @@ git show --stat 992bb69 | head -20            # the decision not to register, be
 git ls-tree -r --name-only 0287f16 mplus/ | grep -c '\.out$'   # 0: no model had been run
 ```
 
-**Limit.** Git dates are set by the authors' machines; they are not an independent timestamp. Times are UTC: 2026-11-22 04:46 UTC is 2026-11-21 23:46 in New York. The commit hash proves the content of the plan and the order of the commits, not the date. The full working history is available to reviewers on request.
+**Limit.** Git dates are set by the authors' machines; they are not an independent timestamp. Times are UTC: 2026-11-22 04:46 UTC is 2026-11-21 23:46 in New York. The commit hash proves the content of the plan and the order of the commits, not the date. The rest of the working history, after `0287f16`, is available to reviewers on request.
